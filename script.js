@@ -20,6 +20,7 @@ const translations = {
         command_kinto: 'Découvrir Kinto',
         command_clipglot: 'Découvrir Clipglot',
         command_yumii: 'Découvrir Yumii',
+        command_nilou: 'Découvrir Nilou',
         command_copy_email: 'Copier l’adresse e-mail',
         command_top: 'Retourner en haut',
         command_copied: 'Adresse copiée',
@@ -145,6 +146,7 @@ const translations = {
         command_kinto: 'Explore Kinto',
         command_clipglot: 'Explore Clipglot',
         command_yumii: 'Explore Yumii',
+        command_nilou: 'Explore Nilou',
         command_copy_email: 'Copy email address',
         command_top: 'Back to top',
         command_copied: 'Email address copied',
@@ -270,6 +272,7 @@ const translations = {
         command_kinto: 'اكتشف كينتو',
         command_clipglot: 'اكتشف Clipglot',
         command_yumii: 'اكتشف Yumii',
+        command_nilou: 'اكتشف نيلو',
         command_copy_email: 'نسخ البريد الإلكتروني',
         command_top: 'العودة إلى الأعلى',
         command_copied: 'تم نسخ البريد الإلكتروني',
@@ -462,6 +465,25 @@ const appsData = {
             ar: 'يقدّر Yumii سعرات الوجبة وعناصرها الغذائية من صورة، مع يوميات للوجبات والماء والوزن والنوم. مصمم للمطابخ المغاربية والأفريقية والشرق أوسطية، مع مزامنة اختيارية مع Apple Health.'
         }
     },
+    nilou: {
+        name: 'Nilou',
+        kind: 'app',
+        category: { fr: 'Application iPhone et Android', en: 'iPhone and Android app', ar: 'تطبيق للآيفون وأندرويد' },
+        icon: 'assets/images/nilou-icon.png',
+        screenshot: 'assets/images/nilou-screen1.jpg',
+        screenshots: ['assets/images/nilou-screen1.jpg', 'assets/images/nilou-screen2.jpg', 'assets/images/nilou-screen3.jpg'],
+        features: { fr: ['Suivi du cycle', 'Données sur le téléphone', 'Sans pub ni compte'], en: ['Cycle tracking', 'Data stays on your phone', 'No ads, no account'], ar: ['متابعة الدورة', 'البيانات على هاتفكِ', 'بلا إعلانات ولا حساب'] },
+        appStore: null,
+        googlePlay: null,
+        privacy: 'nilou-privacy.html',
+        note: { fr: 'Bientôt sur l’App Store et Google Play.', en: 'Coming soon to the App Store and Google Play.', ar: 'قريباً على App Store وGoogle Play.' },
+        tagline: { fr: 'Ton cycle, en douceur.', en: 'Your cycle, gently.', ar: 'نيلو، لمتابعة دورتكِ بلطف.' },
+        description: {
+            fr: 'Nilou aide à suivre ses règles, ses symptômes et son humeur, et à prendre soin de soi. Les données restent sur le téléphone. Bientôt sur l’App Store et Google Play.',
+            en: 'Nilou helps you track your period, symptoms and mood, and take care of yourself. Your data stays on your phone. Coming soon to the App Store and Google Play.',
+            ar: 'يساعدكِ نيلو على متابعة دورتكِ وأعراضكِ ومزاجكِ والعناية بنفسكِ. بياناتكِ تبقى على هاتفكِ. قريباً على App Store وGoogle Play.'
+        }
+    },
 };
 
 function detectBrowserLanguage() {
@@ -596,7 +618,7 @@ function loadTour() {
             link.href = 'tour.css?v=7011';
             document.head.appendChild(link);
             const script = document.createElement('script');
-            script.src = 'tour.js?v=7011';
+            script.src = 'tour.js?v=7012';
             script.onload = () => resolve(window.PortfolioTour);
             script.onerror = reject;
             document.head.appendChild(script);
@@ -617,7 +639,7 @@ function initCommandPalette() {
         ['about','command_about','fa-user'], ['contact','command_contact','fa-paper-plane'],
         ['lang-fr','command_french','fa-globe'], ['lang-en','command_english','fa-globe'],
         ['lang-ar','command_arabic','fa-globe'], ['theme','command_theme','fa-circle-half-stroke'], ['theme-auto','command_theme_auto','fa-wand-magic-sparkles'],
-        ['zikr','command_zikr','fa-mobile-screen-button'], ['kinto','command_kinto','fa-mobile-screen-button'], ['clipglot','command_clipglot','fa-keyboard'], ['yumii','command_yumii','fa-utensils'],
+        ['zikr','command_zikr','fa-mobile-screen-button'], ['kinto','command_kinto','fa-mobile-screen-button'], ['clipglot','command_clipglot','fa-keyboard'], ['yumii','command_yumii','fa-utensils'], ['nilou','command_nilou','fa-spa'],
         
         ['email','command_copy_email','fa-copy'], ['top','command_top','fa-arrow-up']
     ];
@@ -631,7 +653,7 @@ function initCommandPalette() {
     const open = () => { input.value = ''; active = 0; render(); dialog.showModal(); requestAnimationFrame(() => input.focus()); };
     const run = async id => {
         dialog.close();
-        const routes = {projects:'#projects',journey:'#journey',about:'#about',contact:'#contact',zikr:'zikr.html',kinto:'kinto.html',clipglot:'clipglot.html',yumii:'yumii.html',top:'#top'};
+        const routes = {projects:'#projects',journey:'#journey',about:'#about',contact:'#contact',zikr:'zikr.html',kinto:'kinto.html',clipglot:'clipglot.html',yumii:'yumii.html',nilou:'nilou.html',top:'#top'};
         if (routes[id]) { location.href = routes[id]; return; }
         if (id.startsWith('lang-')) { window.setLanguage(id.slice(5)); return; }
         if (id === 'theme') { window.toggleTheme(); return; }

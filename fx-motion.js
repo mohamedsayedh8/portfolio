@@ -104,7 +104,7 @@
     var firstSection = document.getElementById('projects');
     if (firstSection) {
         var m = document.createElement('div'); m.className = 'fx-marquee'; m.setAttribute('aria-hidden', 'true');
-        var items = ['Zikr', 'Kinto', 'Clipglot', 'Yumii'], seq = '';
+        var items = ['Zikr', 'Kinto', 'Clipglot', 'Yumii', 'Nilou'], seq = '';
         for (var r = 0; r < 4; r++) items.forEach(function (n) { seq += '<span>' + n + '</span>'; });
         m.innerHTML = '<div class="fx-marquee-track">' + seq + '<span><i>●</i></span></div>';
         firstSection.parentNode.insertBefore(m, firstSection);
