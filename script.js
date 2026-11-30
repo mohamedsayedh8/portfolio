@@ -618,7 +618,7 @@ function loadTour() {
             link.href = 'tour.css?v=7011';
             document.head.appendChild(link);
             const script = document.createElement('script');
-            script.src = 'tour.js?v=7012';
+            script.src = 'tour.js?v=7013';
             script.onload = () => resolve(window.PortfolioTour);
             script.onerror = reject;
             document.head.appendChild(script);

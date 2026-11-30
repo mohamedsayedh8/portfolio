@@ -68,9 +68,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <script>
 (function(){
   var L={
-    fr:{t:"Cette page a pris la fuite.",s:"Elle n’existe pas. Attrape les 4 apps et évite les bugs.",score:"Score",best:"Record",m1:"Touche pour jouer",m2:"Touche = sauter · reste appuyé = grand saut",m2d:"Espace ou ↑ = sauter (reste appuyé = grand saut) · ↓ = se baisser",over:"Bug attrapé !",play:"Jouer",again:"Rejouer",home:"Retour à l’accueil",contact:"Me contacter",all:"Les 4 apps ! Bonus x2",snd:"Son",on:"oui",off:"non",newbest:"Nouveau record !"},
-    en:{t:"This page ran away.",s:"It doesn’t exist. Catch the 4 apps and dodge the bugs.",score:"Score",best:"Best",m1:"Tap to play",m2:"Tap = jump · hold = big jump",m2d:"Space or ↑ = jump (hold = big jump) · ↓ = duck",over:"Caught by a bug!",play:"Play",again:"Play again",home:"Back to home",contact:"Contact me",all:"All 4 apps! Bonus x2",snd:"Sound",on:"on",off:"off",newbest:"New best!"},
-    ar:{t:"هذه الصفحة هربت.",s:"غير موجودة. التقط التطبيقات الأربعة وتجنّب الأخطاء.",score:"النقاط",best:"الأفضل",m1:"المس للّعب",m2:"لمسة = قفز · أبقِ الضغط = قفزة كبيرة",m2d:"مسافة أو ↑ = قفز (أبقِ الضغط = قفزة كبيرة) · ↓ = انحناء",over:"أمسك بك خطأ برمجي!",play:"العب",again:"أعد اللعب",home:"العودة إلى الرئيسية",contact:"تواصل معي",all:"التطبيقات الأربعة! مكافأة x2",snd:"الصوت",on:"نعم",off:"لا",newbest:"رقم قياسي جديد!"}
+    fr:{t:"Cette page a pris la fuite.",s:"Elle n’existe pas. Attrape les 5 apps et évite les bugs.",score:"Score",best:"Record",m1:"Touche pour jouer",m2:"Touche = sauter · reste appuyé = grand saut",m2d:"Espace ou ↑ = sauter (reste appuyé = grand saut) · ↓ = se baisser",over:"Bug attrapé !",play:"Jouer",again:"Rejouer",home:"Retour à l’accueil",contact:"Me contacter",all:"Les 5 apps ! Bonus x2",snd:"Son",on:"oui",off:"non",newbest:"Nouveau record !"},
+    en:{t:"This page ran away.",s:"It doesn’t exist. Catch the 5 apps and dodge the bugs.",score:"Score",best:"Best",m1:"Tap to play",m2:"Tap = jump · hold = big jump",m2d:"Space or ↑ = jump (hold = big jump) · ↓ = duck",over:"Caught by a bug!",play:"Play",again:"Play again",home:"Back to home",contact:"Contact me",all:"All 5 apps! Bonus x2",snd:"Sound",on:"on",off:"off",newbest:"New best!"},
+    ar:{t:"هذه الصفحة هربت.",s:"غير موجودة. التقط التطبيقات الخمسة وتجنّب الأخطاء.",score:"النقاط",best:"الأفضل",m1:"المس للّعب",m2:"لمسة = قفز · أبقِ الضغط = قفزة كبيرة",m2d:"مسافة أو ↑ = قفز (أبقِ الضغط = قفزة كبيرة) · ↓ = انحناء",over:"أمسك بك خطأ برمجي!",play:"العب",again:"أعد اللعب",home:"العودة إلى الرئيسية",contact:"تواصل معي",all:"التطبيقات الخمسة! مكافأة x2",snd:"الصوت",on:"نعم",off:"لا",newbest:"رقم قياسي جديد!"}
   };
   var lang='fr';
   try{var sv=localStorage.getItem('lang-manual');if(sv&&L[sv])lang=sv;else{var n=(navigator.language||'fr').slice(0,2);if(L[n])lang=n;}}catch(e){}
@@ -82,7 +82,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   $('m2').textContent=touch?T.m2:T.m2d;$('play').textContent=T.play;$('m1').textContent=T.m1;
   document.title='404 — '+T.t+' · Mohamed Sayed';
 
-  var APPS=[{n:'Zikr',c:'#1fb86a',i:'zikr-icon'},{n:'Kinto',c:'#5b63ff',i:'kinto-icon'},{n:'Clipglot',c:'#ff5c8a',i:'clipglot-icon'},{n:'Yumii',c:'#f4b13c',i:'yumii-icon'}];
+  var APPS=[{n:'Zikr',c:'#1fb86a',i:'zikr-icon'},{n:'Kinto',c:'#5b63ff',i:'kinto-icon'},{n:'Clipglot',c:'#ff5c8a',i:'clipglot-icon'},{n:'Yumii',c:'#f4b13c',i:'yumii-icon'},{n:'Nilou',c:'#e87fa0',i:'nilou-icon'}];
   APPS.forEach(function(a){a.img=new Image();a.img.src='/assets/images/'+a.i+'.png';});
 
   // ---- Son (coupé par défaut) ----
@@ -142,7 +142,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var st='idle',score=0,speed=6,t=0,obs=[],gems=[],parts=[],nextObs=0,nextGem=0,shake=0,flash=0,hurt=0,over=0;
-  var got=[false,false,false,false],holdFrames=0,held=false;
+  var got=[false,false,false,false,false],holdFrames=0,held=false;
   var stars=[];for(var i=0;i<50;i++)stars.push({x:Math.random(),y:Math.random()*.6,s:Math.random()*1.6+.5,p:Math.random()*6});
   var hills=[],city=[];
   for(var i=0;i<14;i++)hills.push({x:i*120,h:30+Math.random()*50,w:110+Math.random()*60});
@@ -151,7 +151,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   function night(){return Math.floor(score/450)%2===1;}
   var nightK=0;
 
-  function reset(){st='run';score=0;speed=6.5;t=0;obs=[];gems=[];parts=[];nextObs=70;nextGem=220;P.y=GY;P.vy=0;P.ground=true;P.duck=false;got=[false,false,false,false];hurt=0;
+  function reset(){st='run';score=0;speed=6.5;t=0;obs=[];gems=[];parts=[];nextObs=70;nextGem=220;P.y=GY;P.vy=0;P.ground=true;P.duck=false;got=[false,false,false,false,false];hurt=0;
     $('ov').classList.add('hide');}
   function jump(){
     if(st==='run'&&P.ground&&!P.duck){P.vy=-14.2;P.ground=false;held=true;holdFrames=0;beep(520,.12,'square',.04,900);}
@@ -187,7 +187,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     nextObs=t+Math.max(46,(88+Math.random()*70)-speed*3.4);
   }
   function spawnGem(){
-    var i=Math.floor(Math.random()*4);
+    var i=Math.floor(Math.random()*APPS.length);
     gems.push({x:W+30,y:GY-100-Math.random()*70,i:i,r:24,ph:Math.random()*6});
     nextGem=t+170+Math.random()*130;
   }
@@ -214,7 +214,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
       if(hit(box,{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2})){
         score+=50;burst(q.x,q.y,APPS[q.i].c,16);popText(q.x,q.y-20,APPS[q.i].n+' +50',APPS[q.i].c);beep(880,.1,'square',.05,1320);
         got[q.i]=true;
-        if(got.every(Boolean)){score=Math.round(score*2);flash=24;popText(P.x+20,P.y-80,T.all,'#7c3aed');beep(660,.3,'triangle',.07,1760);got=[false,false,false,false];}
+        if(got.every(Boolean)){score=Math.round(score*2);flash=24;popText(P.x+20,P.y-80,T.all,'#7c3aed');beep(660,.3,'triangle',.07,1760);got=[false,false,false,false,false];}
         gems.splice(j,1);
       }}
   }
@@ -322,7 +322,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     var hudT=T.score+' '+Math.floor(score)+'  ·  '+T.best+' '+Math.max(best,Math.floor(score));
     var hw=ctx.measureText(hudT).width+24;ctx.fillStyle='rgba(0,0,0,.45)';rr(10,10,hw,28,14);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(hudT,22,17);
-    for(var i=0;i<4;i++){var a=APPS[i],x=14+i*34,y=48;ctx.globalAlpha=got[i]?1:.35;
+    for(var i=0;i<APPS.length;i++){var a=APPS[i],x=14+i*34,y=48;ctx.globalAlpha=got[i]?1:.35;
       ctx.fillStyle='#fff';rr(x-2,y-2,30,30,9);ctx.fill();
       if(a.img.complete&&a.img.naturalWidth){ctx.save();rr(x,y,26,26,8);ctx.clip();ctx.drawImage(a.img,x,y,26,26);ctx.restore();}
       ctx.globalAlpha=1;}
