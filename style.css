@@ -1670,3 +1670,6 @@ html[dir="rtl"] .visual-chip { text-align: right; }
 
 .footer-404 { display: inline-flex; align-items: center; gap: .45rem; color: var(--text-muted); font-size: .85rem; text-decoration: none; opacity: .85; }
 .footer-404:hover { color: var(--accent); opacity: 1; }
+
+/* Pages des apps et légales : barre du haut en verre pour que les boutons de langue ne flottent plus sur le contenu */
+body:not(.home-page) #navbar { background: color-mix(in srgb, var(--bg) 85%, transparent); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
