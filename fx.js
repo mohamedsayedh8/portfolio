@@ -48,6 +48,51 @@
         } else go();
     }
 
+    // ---- Vitrine : les 5 apps défilent dans l'en-tête, l'aurore prend la couleur de l'app ----
+    var show = document.querySelector('.hx-showcase');
+    var root = document.documentElement;
+    function setAccent(c) { root.style.setProperty('--fx-accent', c); }
+    if (show) {
+        var list = [];
+        try { list = JSON.parse(show.getAttribute('data-apps')); } catch (e) {}
+        var slides = show.querySelectorAll('.hx-slide'), chip = show.querySelector('.hx-chip');
+        var sideL = show.querySelector('.hx-d-l img'), sideR = show.querySelector('.hx-d-r img');
+        var dock = document.querySelectorAll('.hx-dock a');
+        var cur = 0, timer = 0, auto = !still;
+        var shot = function (a) { return 'assets/images/' + a + '-screen1.jpg' + ({ clipglot: '?v=2', yumii: '?v=3' }[a] || ''); };
+        var showApp = function (i) {
+            if (!list.length) return;
+            cur = (i + list.length) % list.length;
+            slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+            var a = list[cur];
+            if (chip) { chip.querySelector('img').src = 'assets/images/' + a[0] + '-icon.png'; chip.querySelector('span').textContent = a[1]; }
+            if (sideL) sideL.src = shot(list[(cur + 1) % list.length][0]);
+            if (sideR) sideR.src = shot(list[(cur + list.length - 1) % list.length][0]);
+            dock.forEach(function (d, k) { d.classList.toggle('is-active', k === cur); });
+            if (!heroGone) setAccent(a[2]);
+        };
+        var heroGone = false;
+        var play = function () { clearInterval(timer); if (auto) timer = setInterval(function () { showApp(cur + 1); }, 3600); };
+        dock.forEach(function (d, k) {
+            ['mouseenter', 'focus'].forEach(function (ev) { d.addEventListener(ev, function () { showApp(k); clearInterval(timer); }); });
+            d.addEventListener('mouseleave', play);
+        });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else play(); });
+        showApp(0); play();
+        // la couleur suit aussi les cartes quand on descend
+        if ('IntersectionObserver' in window) {
+            var hero = document.querySelector('.hx');
+            new IntersectionObserver(function (es) { heroGone = !es[0].isIntersecting; if (!heroGone) setAccent(list[cur][2]); }, { threshold: .2 }).observe(hero);
+            var colors = {}; list.forEach(function (a) { colors[a[0] + '.html'] = a[2]; });
+            var seen = new IntersectionObserver(function (es) {
+                es.forEach(function (en) { if (en.isIntersecting) { var l = en.target.querySelector('.app-card-link'); var c = l && colors[l.getAttribute('href')]; if (c) setAccent(c); } });
+            }, { rootMargin: '-45% 0px -45% 0px' });
+            var watch = function () { document.querySelectorAll('.app-card').forEach(function (c) { if (!c.dataset.fxc) { c.dataset.fxc = 1; seen.observe(c); } }); };
+            watch();
+            var gridEl = document.getElementById('apps-grid'); if (gridEl) new MutationObserver(watch).observe(gridEl, { childList: true });
+        }
+    }
+
     if (still || !fine) return;
 
     // 3D : une surface qui suit le pointeur (rotation + reflet)

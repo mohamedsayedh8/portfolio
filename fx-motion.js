@@ -65,13 +65,11 @@
         gsap.from(h.querySelector('.fx-line > span'), { yPercent: 105, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
     });
 
-    // ---------- Téléphones de l'en-tête : parallaxe au défilement ----------
-    var heroPhones = document.querySelectorAll('.hx-phone');
-    if (heroPhones.length) {
-        var depth = [-40, -90, -20];
-        heroPhones.forEach(function (p, i) {
-            gsap.to(p, { yPercent: depth[i] || -40, ease: 'none', scrollTrigger: { trigger: '.hx', start: 'top top', end: 'bottom top', scrub: .6 } });
-        });
+    // ---------- Vitrine de l'en-tête : parallaxe au défilement ----------
+    var dMain = document.querySelector('.hx-d-main');
+    if (dMain) {
+        gsap.to('.hx-d-main', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hx', start: 'top top', end: 'bottom top', scrub: .6 } });
+        gsap.to('.hx-d-side', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hx', start: 'top top', end: 'bottom top', scrub: .6 } });
         gsap.fromTo('.hx-phones', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, delay: .35, ease: 'expo.out', clearProps: 'opacity,transform' });
     }
 

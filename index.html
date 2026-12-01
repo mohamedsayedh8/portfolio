@@ -53,8 +53,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=7015">
-    <link rel="stylesheet" href="home.css?v=7015">
-    <link rel="stylesheet" href="fx.css?v=2">
+    <link rel="stylesheet" href="home.css?v=7017">
+    <link rel="stylesheet" href="fx.css?v=4">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#top" data-i18n="skip_content">Aller au contenu</a>
@@ -110,10 +110,12 @@
                         <li><strong>3</strong><span data-i18n="hero_stat_langs">langues</span></li>
                     </ul>
                 </div>
-                <div class="hx-phones" aria-hidden="true" data-reveal style="--reveal-delay:200ms">
-                    <img class="hx-phone hx-p1" src="assets/images/zikr-screen1.jpg" alt="" width="390" height="848" decoding="async">
-                    <img class="hx-phone hx-p2" src="assets/images/kinto-screen1.jpg" alt="" width="390" height="848" decoding="async">
-                    <img class="hx-phone hx-p3" src="assets/images/clipglot-screen1.jpg" alt="" width="390" height="848" decoding="async">
+                <div class="hx-phones hx-showcase" aria-hidden="true" data-reveal style="--reveal-delay:200ms" data-apps='[["zikr", "Zikr", "#1fb86a"], ["kinto", "Kinto", "#5b63ff"], ["clipglot", "Clipglot", "#ff5c8a"], ["yumii", "Yumii", "#f4b13c"], ["nilou", "Nilou", "#e87fa0"]]'>
+                    <div class="hx-glow"></div>
+                    <div class="hx-device hx-d-side hx-d-l"><div class="hx-screen"><img src="assets/images/kinto-screen1.jpg" alt="" width="390" height="848" decoding="async"></div></div>
+                    <div class="hx-device hx-d-side hx-d-r"><div class="hx-screen"><img src="assets/images/nilou-screen1.jpg" alt="" width="390" height="848" decoding="async"></div></div>
+                    <div class="hx-device hx-d-main"><span class="hx-island"></span><div class="hx-screen"><img class="hx-slide is-on" src="assets/images/zikr-screen1.jpg" alt="" width="390" height="848" decoding="async"><img class="hx-slide" src="assets/images/kinto-screen1.jpg" alt="" width="390" height="848" decoding="async" loading="lazy"><img class="hx-slide" src="assets/images/clipglot-screen1.jpg?v=2" alt="" width="390" height="848" decoding="async" loading="lazy"><img class="hx-slide" src="assets/images/yumii-screen1.jpg?v=3" alt="" width="390" height="848" decoding="async" loading="lazy"><img class="hx-slide" src="assets/images/nilou-screen1.jpg" alt="" width="390" height="848" decoding="async" loading="lazy"></div></div>
+                    <div class="hx-chip"><img src="assets/images/zikr-icon.png" alt="" width="28" height="28"><span>Zikr</span></div>
                 </div>
             </div>
         </section>
@@ -257,7 +259,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="fx.js?v=3" defer></script>
-    <script src="fx-motion.js?v=2" defer></script>
+    <script src="fx.js?v=5" defer></script>
+    <script src="fx-motion.js?v=3" defer></script>
 </body>
 </html>
