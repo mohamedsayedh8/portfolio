@@ -53,7 +53,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=7015">
-    <link rel="stylesheet" href="home.css?v=7017">
+    <link rel="stylesheet" href="home.css?v=7018">
     <link rel="stylesheet" href="fx.css?v=4">
 </head>
 <body class="home-page">
@@ -141,7 +141,7 @@
                     <p class="hx-text" data-i18n="about_p2">En 2026, j’ai lancé Zikr, une application spirituelle disponible sur l’App Store et Google Play, puis Kinto, une application de budget, Clipglot, un clavier pour iPhone, et Yumii, une application de calories par photo. Nilou, pour suivre son cycle, arrive bientôt.</p>
                     <p class="hx-text" data-i18n="about_p3">Je soigne les détails : des interfaces claires, des produits disponibles en plusieurs langues, dont l’arabe avec lecture de droite à gauche.</p>
                 </div>
-                <ul class="hx-facts" data-reveal style="--reveal-delay:120ms">
+                <ul class="hx-facts hx-bento" data-reveal style="--reveal-delay:120ms">
                     <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="fact_location">Basé à Paris</span></li>
                     <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="fact_study">Étudiant en licence 1 d’informatique</span></li>
                     <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="fact_status">Développeur indépendant</span></li>
@@ -174,26 +174,30 @@
                     <p class="hx-kicker" data-i18n="journey_kicker">Parcours</p>
                     <h2 class="hx-h2" data-i18n="journey_title">Du premier lancement à aujourd’hui.</h2>
                 </div>
-                <ol class="hx-timeline">
+                <ol class="hx-timeline"><span class="hx-tl-line" aria-hidden="true"><span></span></span>
                     <li data-reveal>
                         <span class="hx-date" data-i18n="journey_study_date">En cours</span>
                         <div><h3 data-i18n="journey_study_title">Licence 1 Informatique</h3><p data-i18n="journey_study_text">Première année de licence d’informatique, en parallèle du développement de mes produits.</p></div>
                     </li>
-                    <li data-reveal>
-                        <span class="hx-date" data-i18n="journey_nov">Novembre 2026</span>
-                        <div><h3>Yumii</h3><p data-i18n="journey_yumii_text">Application iPhone qui estime calories et macros d’un plat à partir d’une photo, disponible sur l’App Store.</p><a class="text-link" href="yumii.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
+                    <li data-reveal data-app="nilou">
+                        <span class="hx-date" data-i18n="journey_soon">Bientôt</span>
+                        <div><h3><img class="hx-tl-icon" src="assets/images/nilou-icon.png" alt="" width="40" height="40" loading="lazy">Nilou</h3><p data-i18n="journey_nilou_text">Application pour suivre son cycle, sans compte : les données restent sur le téléphone. Bientôt sur iPhone et Android.</p><a class="text-link" href="nilou.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
                     </li>
                     <li data-reveal>
                         <span class="hx-date" data-i18n="journey_nov">Novembre 2026</span>
-                        <div><h3>Clipglot</h3><p data-i18n="journey_clipglot_text">Clavier iPhone avec historique du presse-papier et traduction, disponible sur l’App Store.</p><a class="text-link" href="clipglot.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
+                        <div><h3><img class="hx-tl-icon" src="assets/images/yumii-icon.png" alt="" width="40" height="40" loading="lazy">Yumii</h3><p data-i18n="journey_yumii_text">Application iPhone qui estime calories et macros d’un plat à partir d’une photo, disponible sur l’App Store.</p><a class="text-link" href="yumii.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
+                    </li>
+                    <li data-reveal>
+                        <span class="hx-date" data-i18n="journey_nov">Novembre 2026</span>
+                        <div><h3><img class="hx-tl-icon" src="assets/images/clipglot-icon.png" alt="" width="40" height="40" loading="lazy">Clipglot</h3><p data-i18n="journey_clipglot_text">Clavier iPhone avec historique du presse-papier et traduction, disponible sur l’App Store.</p><a class="text-link" href="clipglot.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
                     </li>
                     <li data-reveal>
                         <span class="hx-date" data-i18n="journey_apr">Avril 2026</span>
-                        <div><h3>Kinto</h3><p data-i18n="journey_kinto_text">Application de budget avec scan de reçus, disponible sur l’App Store.</p><a class="text-link" href="kinto.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
+                        <div><h3><img class="hx-tl-icon" src="assets/images/kinto-icon.png" alt="" width="40" height="40" loading="lazy">Kinto</h3><p data-i18n="journey_kinto_text">Application de budget avec scan de reçus, disponible sur l’App Store.</p><a class="text-link" href="kinto.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
                     </li>
                     <li data-reveal>
                         <span class="hx-date" data-i18n="journey_mar">Mars 2026</span>
-                        <div><h3>Zikr</h3><p data-i18n="journey_zikr_text">Application spirituelle — Coran, Adhkar, horaires de prière — disponible sur l’App Store et Google Play.</p><a class="text-link" href="zikr.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
+                        <div><h3><img class="hx-tl-icon" src="assets/images/zikr-icon.png" alt="" width="40" height="40" loading="lazy">Zikr</h3><p data-i18n="journey_zikr_text">Application spirituelle — Coran, Adhkar, horaires de prière — disponible sur l’App Store et Google Play.</p><a class="text-link" href="zikr.html"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
                     </li>
                 </ol>
             </div>
@@ -255,11 +259,11 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=7015"></script>
+    <script src="script.js?v=7017"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
     <script src="fx.js?v=5" defer></script>
-    <script src="fx-motion.js?v=3" defer></script>
+    <script src="fx-motion.js?v=4" defer></script>
 </body>
 </html>

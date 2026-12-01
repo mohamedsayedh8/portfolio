@@ -327,3 +327,38 @@ html[dir="rtl"] .hx-d-r { transform: translate(-128%, -48%) rotate(-9deg); }
   .hx-dock { margin-top: .4rem; }
 }
 @media (max-width: 620px) { .hx { padding-top: 6.6rem; } .hx-role { margin-top: .6rem; font-size: 1.05rem; } body.home-page .hx-title .hero-name { font-size: clamp(3rem, 15vw, 4.6rem); } }
+
+/* ======== Refonte : À propos, Parcours, Contact ======== */
+/* À propos : mosaïque de tuiles en verre */
+.hx-bento { border: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.hx-bento li { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.2rem; min-height: 124px; padding: 1.1rem 1.2rem; border: 1px solid var(--border); border-radius: 22px; background: color-mix(in srgb, var(--card) 70%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-weight: 600; line-height: 1.3; transition: transform .35s cubic-bezier(.2,1.3,.3,1), border-color .25s; }
+.hx-bento li:hover { transform: translateY(-4px); border-color: var(--text); }
+.hx-bento li i { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 12px; font-size: 1rem; color: #fff; }
+.hx-bento li:nth-child(1) i { background: #1fb86a; } .hx-bento li:nth-child(2) i { background: #5b63ff; }
+.hx-bento li:nth-child(3) i { background: #f4b13c; } .hx-bento li:nth-child(4) i { background: #ff5c8a; } .hx-bento li:nth-child(5) i { background: #0c0c0c; }
+.hx-bento li:nth-child(5) { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; }
+body.home-page.dark-mode .hx-bento li:nth-child(5) i { background: #f3f1ea; color: #0a0a0a; }
+
+/* Parcours : ligne qui se remplit au défilement, icônes des apps */
+.hx-timeline { position: relative; border-top: 0 !important; padding-inline-start: 2rem !important; }
+.hx-tl-line { position: absolute; top: 0; bottom: 0; inset-inline-start: 6px; width: 2px; background: var(--border); border-radius: 2px; }
+.hx-tl-line span { display: block; width: 100%; height: 100%; transform-origin: top; transform: scaleY(var(--tl, 0)); background: linear-gradient(180deg, #1fb86a, #5b63ff, #ff5c8a, #f4b13c); border-radius: 2px; }
+.hx-timeline li { position: relative; }
+.hx-timeline li::before { content: ""; position: absolute; inset-inline-start: -2rem; top: 2.15rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.hx-timeline li[data-app="nilou"]::before { border-color: #e87fa0; }
+.hx-tl-icon { width: 40px; height: 40px; border-radius: 23%; margin-inline-end: .8rem; vertical-align: -.2em; box-shadow: 0 8px 18px -8px rgba(0,0,0,.4), 0 0 0 1px var(--border); }
+.hx-timeline h3 { display: flex; align-items: center; }
+
+/* Contact : grande carte en verre avec halo */
+body.home-page .hx-contact .container { position: relative; padding: clamp(1.8rem, 5vw, 4rem); border-radius: 32px; border: 1px solid var(--border); background:
+  radial-gradient(34rem 18rem at 100% 0%, rgba(91, 99, 255, .22), transparent 70%),
+  radial-gradient(30rem 16rem at 0% 100%, rgba(31, 184, 106, .2), transparent 70%),
+  color-mix(in srgb, var(--card) 68%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); overflow: hidden; }
+body.home-page .social-row a { width: 52px; height: 52px; background: color-mix(in srgb, var(--card) 80%, transparent); transition: transform .3s cubic-bezier(.2,1.4,.3,1), background .2s, color .2s; }
+body.home-page .social-row a:hover { transform: translateY(-4px) scale(1.06); }
+@media (max-width: 620px) {
+  .hx-bento { gap: .6rem; } .hx-bento li { min-height: 104px; padding: .95rem; font-size: .92rem; }
+  .hx-timeline { padding-inline-start: 1.6rem !important; } .hx-timeline li::before { inset-inline-start: -1.6rem; top: 1.65rem; } .hx-tl-icon { width: 34px; height: 34px; }
+  body.home-page .hx-contact .container { width: calc(100% - 1.4rem); padding: 1.6rem 1.2rem; border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-bento li { transition: none; } .hx-tl-line span { transform: scaleY(1); } }

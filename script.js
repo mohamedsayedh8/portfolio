@@ -117,7 +117,9 @@ const translations = {
         journey_mar: 'Mars 2026',
         journey_kinto_text: 'Application de budget avec scan de reçus, disponible sur l’App Store.',
         journey_nov: 'Novembre 2026',
+        journey_soon: 'Bientôt',
         journey_yumii_text: 'Application iPhone qui estime calories et macros d’un plat à partir d’une photo, disponible sur l’App Store.',
+        journey_nilou_text: 'Application pour suivre son cycle, sans compte : les données restent sur le téléphone. Bientôt sur iPhone et Android.',
         journey_clipglot_text: 'Clavier iPhone avec historique du presse-papier et traduction, disponible sur l’App Store.',
         journey_zikr_text: 'Application spirituelle — Coran, Adhkar, horaires de prière — disponible sur l’App Store et Google Play.',
         fact_study: 'Étudiant en licence 1 d’informatique',
@@ -243,7 +245,9 @@ const translations = {
         journey_mar: 'March 2026',
         journey_kinto_text: 'Budgeting app with receipt scanning, available on the App Store.',
         journey_nov: 'November 2026',
+        journey_soon: 'Soon',
         journey_yumii_text: 'iPhone app that estimates a meal’s calories and macros from a photo, available on the App Store.',
+        journey_nilou_text: 'App to track your cycle, with no account: your data stays on your phone. Coming soon on iPhone and Android.',
         journey_clipglot_text: 'iPhone keyboard with clipboard history and translation, available on the App Store.',
         journey_zikr_text: 'Spiritual app — Quran, Adhkar, prayer times — available on the App Store and Google Play.',
         fact_study: 'First-year computer science student',
@@ -369,7 +373,9 @@ const translations = {
         journey_mar: 'مارس 2026',
         journey_kinto_text: 'تطبيق للميزانية مع مسح الفواتير، متاح على App Store.',
         journey_nov: 'نوفمبر 2026',
+        journey_soon: 'قريباً',
         journey_yumii_text: 'تطبيق للآيفون يقدّر سعرات الوجبة وعناصرها الغذائية من صورة، متاح على App Store.',
+        journey_nilou_text: 'تطبيق لمتابعة الدورة بلا حساب: بياناتكِ تبقى على هاتفكِ. قريباً على آيفون وأندرويد.',
         journey_clipglot_text: 'لوحة مفاتيح للآيفون مع سجل الحافظة والترجمة، متاحة على App Store.',
         journey_zikr_text: 'تطبيق روحي — القرآن الكريم والأذكار وأوقات الصلاة — متاح على App Store وGoogle Play.',
         fact_study: 'طالب في السنة الأولى – علوم الحاسوب',
@@ -384,6 +390,7 @@ const translations = {
 const appsData = {
     zikr: {
         name: 'Zikr',
+        color: '#1fb86a',
         kind: 'app',
         category: { fr: 'Application mobile', en: 'Mobile app', ar: 'تطبيق للهواتف' },
         icon: 'assets/images/zikr-icon.png',
@@ -404,6 +411,7 @@ const appsData = {
     },
     kinto: {
         name: 'Kinto',
+        color: '#5b63ff',
         kind: 'app',
         category: { fr: 'Application mobile', en: 'Mobile app', ar: 'تطبيق للهواتف' },
         icon: 'assets/images/kinto-icon.png',
@@ -423,6 +431,7 @@ const appsData = {
     },
     clipglot: {
         name: 'Clipglot',
+        color: '#ff5c8a',
         kind: 'app',
         category: { fr: 'Clavier iPhone', en: 'iPhone keyboard', ar: 'لوحة مفاتيح للآيفون' },
         icon: 'assets/images/clipglot-icon.png',
@@ -453,6 +462,7 @@ const appsData = {
     },
     yumii: {
         name: 'Yumii',
+        color: '#f4b13c',
         kind: 'app',
         category: { fr: 'Application iPhone', en: 'iPhone app', ar: 'تطبيق للآيفون' },
         icon: 'assets/images/yumii-icon.png',
@@ -473,6 +483,7 @@ const appsData = {
     },
     nilou: {
         name: 'Nilou',
+        color: '#e87fa0',
         kind: 'app',
         category: { fr: 'Application iPhone et Android', en: 'iPhone and Android app', ar: 'تطبيق للآيفون وأندرويد' },
         icon: 'assets/images/nilou-icon.png',
@@ -764,7 +775,12 @@ function renderAppDetail() {
         <div class="app-hero-media">
             ${app.visualMode === 'cover'
                 ? `<div class="app-hero-cover"><img src="${app.screenshot}" alt="${name}"></div>`
-                : `<div class="iphone-mockup large"><div class="screen"><img src="${app.screenshot}" alt="${name}"></div></div>`}
+                : `<div class="sc-stage" style="--app:${app.color}" aria-hidden="true">
+                    <div class="sc-glow"></div>
+                    <div class="sc-device sc-side sc-l"><div class="sc-screen"><img src="${app.screenshots[1] || app.screenshots[0]}" alt="" width="390" height="848" decoding="async"></div></div>
+                    <div class="sc-device sc-side sc-r"><div class="sc-screen"><img src="${app.screenshots[2] || app.screenshots[0]}" alt="" width="390" height="848" decoding="async"></div></div>
+                    <div class="sc-device sc-main"><span class="sc-island"></span><div class="sc-screen">${app.screenshots.map((image, i) => `<img class="sc-slide${i === 0 ? ' is-on' : ''}" src="${image}" alt="${i === 0 ? name : ''}" width="390" height="848" decoding="async">`).join('')}</div></div>
+                  </div>`}
         </div>
         <div class="app-hero-body app-hero-info">
             <p class="app-description" data-app="${appId}" data-app-field="description">${app.description[currentLang]}</p>
@@ -783,6 +799,22 @@ function renderAppDetail() {
     `;
 
     document.title = `${name} — Mohamed Sayed`;
+    document.body.classList.add('app-page');
+    document.documentElement.style.setProperty('--app', app.color || '#1fb86a');
+    const stage = root.querySelector('.sc-stage');
+    if (stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const slides = stage.querySelectorAll('.sc-slide');
+        let cur = 0, timer = 0;
+        const play = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => { slides[cur].classList.remove('is-on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('is-on'); }, 3200); };
+        document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
+        play();
+        // le téléphone suit le pointeur (ordinateur)
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            const main = stage.querySelector('.sc-main');
+            stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); main.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 16).toFixed(1) + 'deg'); main.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 12).toFixed(1) + 'deg'); });
+            stage.addEventListener('pointerleave', () => { main.style.removeProperty('--ry'); main.style.removeProperty('--rx'); });
+        }
+    }
 }
 
 function initProjectLightbox() {

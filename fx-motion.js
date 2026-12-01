@@ -98,6 +98,10 @@
         gsap.fromTo(el, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .8, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
 
+    // ---------- Parcours : la ligne se remplit au défilement ----------
+    var tl = document.querySelector('.hx-timeline');
+    if (tl) ScrollTrigger.create({ trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: .4, onUpdate: function (st) { tl.style.setProperty('--tl', st.progress.toFixed(3)); } });
+
     // ---------- Bande défilante, qui accélère avec le défilement ----------
     var firstSection = document.getElementById('projects');
     if (firstSection) {
