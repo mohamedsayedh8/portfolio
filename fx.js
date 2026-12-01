@@ -22,7 +22,6 @@
         requestAnimationFrame(function () {
             var h = document.documentElement.scrollHeight - innerHeight;
             bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
-            if (!still) aurora.style.transform = 'translate3d(0,' + (-scrollY * 0.04) + 'px,0)';
             ticking = false;
         });
     }

@@ -687,6 +687,28 @@ function initCommandPalette() {
     render();
 }
 
+// --- Badges officiels App Store / Google Play (images servies par Apple et Google) ---
+const BADGE_SRC = {
+    apple: { fr: 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/fr-fr', en: 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us', ar: 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ar-ae' },
+    google: { fr: 'https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png', en: 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png', ar: 'https://play.google.com/intl/en_us/badges/static/images/badges/ar_badge_web_generic.png' }
+};
+const BADGE_ALT = {
+    apple: { fr: 'Télécharger dans l’App Store', en: 'Download on the App Store', ar: 'تنزيل من App Store' },
+    google: { fr: 'Disponible sur Google Play', en: 'Get it on Google Play', ar: 'متوفر على Google Play' }
+};
+function storeBadges(app, name) {
+    const one = (store, url) => url ? `<a class="store-badge store-badge-${store}" href="${url}" target="_blank" rel="noopener"><img data-badge="${store}" src="${BADGE_SRC[store][currentLang]}" alt="${BADGE_ALT[store][currentLang]} — ${name}" width="${store === 'apple' ? 132 : 155}" height="${store === 'apple' ? 44 : 60}" loading="lazy" decoding="async"></a>` : '';
+    const html = one('apple', app.appStore) + one('google', app.googlePlay);
+    return html ? `<div class="store-badges">${html}</div>` : '';
+}
+document.addEventListener('portfolio:lang', event => {
+    document.querySelectorAll('img[data-badge]').forEach(img => {
+        const store = img.dataset.badge;
+        img.src = BADGE_SRC[store][event.detail] || BADGE_SRC[store].fr;
+        img.alt = (BADGE_ALT[store][event.detail] || BADGE_ALT[store].fr) + img.alt.slice(img.alt.indexOf(' — '));
+    });
+});
+
 // --- Render home app cards ---
 function renderAppCards() {
     const grid = document.getElementById('apps-grid');
@@ -699,18 +721,18 @@ function renderAppCards() {
             ? `<div class="project-preview project-preview-cover"><img src="${app.screenshot}" alt="${name}" loading="lazy"></div>`
             : `<div class="project-preview project-preview-device"><div class="iphone-mockup"><div class="screen"><img class="project-preview-slide" src="${app.screenshots[0]}" alt="${name}" loading="lazy" decoding="async"></div></div></div>`;
         return `
-            <a class="app-card" href="${id}.html" data-reveal data-tilt style="--reveal-delay: ${Object.keys(appsData).indexOf(id) * 110}ms">
+            <article class="app-card" data-reveal data-tilt style="--reveal-delay: ${Object.keys(appsData).indexOf(id) * 110}ms">
                 <div class="app-card-inner">
                     ${preview}
                     <span class="app-card-status ${app.appStore || app.googlePlay ? 'is-live' : 'is-soon'}" data-i18n="${app.appStore || app.googlePlay ? 'status_live' : 'status_soon'}">${translations[currentLang][app.appStore || app.googlePlay ? 'status_live' : 'status_soon']}</span>
                     <span class="app-card-category" data-app="${id}" data-app-field="category">${app.category[currentLang]}</span>
-                    <h3 class="app-card-name">${name}</h3>
+                    <h3 class="app-card-name"><img class="app-card-icon" src="${app.icon}" alt="" width="64" height="64" loading="lazy" decoding="async">${name}</h3>
                     <p class="app-card-tagline" data-app="${id}" data-app-field="tagline">${app.tagline[currentLang]}</p>
                     <p class="app-card-description" data-app="${id}" data-app-field="description">${app.description[currentLang]}</p>
                     <ul class="app-card-features" data-app="${id}" data-feature-list aria-label="${name}">${app.features[currentLang].map(feature => `<li>${feature}</li>`).join('')}</ul>
-                    <span class="app-card-link"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></span>
+                    <div class="app-card-foot">${storeBadges(app, name)}<a class="app-card-link" href="${id}.html" aria-label="${name}"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
                 </div>
-            </a>
+            </article>
         `;
     }).join('');
 }
@@ -735,8 +757,7 @@ function renderAppDetail() {
             <p class="tagline" data-app="${appId}" data-app-field="tagline">${app.tagline[currentLang]}</p>
             <div class="install-row">
                 ${app.website ? `<a class="install-btn" href="${app.website}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="link_website">Visiter le site</span></a>` : ''}
-                ${app.appStore ? `<a class="install-btn" href="${app.appStore}" target="_blank" rel="noopener"><i class="fab fa-apple"></i><span data-i18n="link_appstore">App Store</span></a>` : ''}
-                ${app.googlePlay ? `<a class="install-btn" href="${app.googlePlay}" target="_blank" rel="noopener"><i class="fab fa-google-play"></i><span data-i18n="link_googleplay">Google Play</span></a>` : ''}
+                ${storeBadges(app, app.name || appId)}
             </div>
             ${app.note ? `<p class="project-note" data-app="${appId}" data-app-field="note">${app.note[currentLang]}</p>` : ''}
         </div>

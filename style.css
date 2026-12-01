@@ -1673,3 +1673,9 @@ html[dir="rtl"] .visual-chip { text-align: right; }
 
 /* Pages des apps et légales : barre du haut en verre pour que les boutons de langue ne flottent plus sur le contenu */
 body:not(.home-page) #navbar { background: color-mix(in srgb, var(--bg) 85%, transparent); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+
+/* Badges officiels sur les pages des apps */
+.store-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; }
+.store-badge { display: inline-flex; align-items: center; height: 44px; }
+.store-badge-apple img { height: 44px; width: auto; display: block; }
+.store-badge-google img { height: 64px; width: auto; display: block; margin: -10px -9px; }
