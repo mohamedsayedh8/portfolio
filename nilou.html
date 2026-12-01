@@ -1,62 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nilou — Aide / Support / الدعم</title>
-<!-- À mettre en ligne à l'adresse https://mohameds.net/nilou.html (URL d'assistance de l'App Store et de Google Play). -->
-<style>
-  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px; color: #3a2a30; background: #fdf5f7; }
-  h1 { color: #b4476b; font-size: 1.6em; }
-  h2 { color: #b4476b; font-size: 1.1em; margin-top: 1.4em; }
-  a { color: #b4476b; }
-  section { border-top: 1px solid #ecd3db; margin-top: 32px; }
-  [dir="rtl"] { text-align: right; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilou — Mohamed Sayed</title>
+    <meta name="description" content="Nilou, suivi du cycle en douceur : aide, support et confidentialité.">
+    <link rel="canonical" href="https://mohameds.net/nilou.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mohameds.net/nilou.html">
+    <meta property="og:title" content="Nilou — Mohamed Sayed">
+    <meta property="og:description" content="Nilou, suivi du cycle en douceur : aide, support et confidentialité.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=7015">
+    <link rel="stylesheet" href="showcase.css?v=5">
 </head>
 <body>
-<p><a href="#fr">Français</a> · <a href="#en">English</a> · <a href="#ar" lang="ar">العربية</a></p>
+    <a class="skip-link" href="#top" data-i18n="skip_content">Aller au contenu</a>
 
-<section id="fr" lang="fr">
-<h1>Nilou : aide</h1>
-<p>Nilou t'aide à suivre ton cycle et à prendre soin de toi. Sans pub, sans compte : tes données restent sur ton téléphone.</p>
-<h2>Je change de téléphone</h2>
-<p>Réglages → Exporter mes données, puis sur le nouveau téléphone : Réglages → Restaurer une sauvegarde. Ça marche aussi entre Android et iPhone.</p>
-<h2>J'ai oublié mon code</h2>
-<p>Nous ne connaissons pas ton code et ne pouvons pas le retrouver. Si Face ID ou l'empreinte est activé, utilise-le. Sinon, il faut supprimer et réinstaller l'app (les données sont alors perdues, sauf si tu as un export).</p>
-<h2>Les rappels n'arrivent pas</h2>
-<p>Vérifie que les notifications de Nilou sont autorisées dans les réglages du téléphone, et que le mode Concentration ne les bloque pas.</p>
-<h2>Une question ?</h2>
-<p>Écris-nous : <a href="mailto:contact@mohameds.net">contact@mohameds.net</a>. Ne nous envoie pas tes données de santé. · <a href="nilou-privacy.html#fr">Confidentialité</a></p>
-<p>Nilou ne remplace pas un avis médical et n'est pas une méthode de contraception.</p>
-</section>
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">Mohamed Sayed</a>
+            <div class="nav-controls">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+                </div>
+                <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Basculer le thème">
+                    <i class="icon-sun"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-<section id="en" lang="en">
-<h1>Nilou: help</h1>
-<p>Nilou helps you track your cycle and take care of yourself. No ads, no account: your data stays on your phone.</p>
-<h2>I'm changing phones</h2>
-<p>Settings → Export my data, then on the new phone: Settings → Restore a backup. It also works between Android and iPhone.</p>
-<h2>I forgot my code</h2>
-<p>We don't know your code and can't recover it. If Face ID or fingerprint is on, use it. Otherwise, delete and reinstall the app (your data is then lost, unless you have an export).</p>
-<h2>Reminders don't arrive</h2>
-<p>Check that Nilou's notifications are allowed in your phone's settings, and that a Focus mode isn't blocking them.</p>
-<h2>A question?</h2>
-<p>Write to us: <a href="mailto:contact@mohameds.net">contact@mohameds.net</a>. Please don't send us your health data. · <a href="nilou-privacy.html#en">Privacy</a></p>
-<p>Nilou does not replace medical advice and is not a method of contraception.</p>
-</section>
+    <main id="top">
+        <section class="hero">
+            <div class="container">
+                <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> <span data-i18n="link_back">Accueil</span></a>
+                <div class="app-hero" id="app-detail" data-app="nilou"></div>
+            </div>
+        </section>
 
-<section id="ar" lang="ar" dir="rtl">
-<h1>نيلو: المساعدة</h1>
-<p>يساعدكِ نيلو على متابعة دورتكِ والعناية بنفسكِ. بلا إعلانات وبلا حساب: بياناتكِ تبقى على هاتفكِ.</p>
-<h2>سأغيّر هاتفي</h2>
-<p>الإعدادات ← تصدير بياناتي، ثم على الهاتف الجديد: الإعدادات ← استعادة نسخة احتياطية. يعمل ذلك أيضًا بين Android وiPhone.</p>
-<h2>نسيتُ الرمز</h2>
-<p>لا نعرف رمزكِ ولا يمكننا استرجاعه. إن كان Face ID أو البصمة مفعّلًا فاستخدميه. وإلا فعليكِ حذف التطبيق وتثبيته من جديد (وتضيع البيانات، إلا إذا كان لديكِ ملف تصدير).</p>
-<h2>التذكيرات لا تصل</h2>
-<p>تأكّدي أن إشعارات نيلو مسموح بها في إعدادات الهاتف، وأن وضع التركيز لا يحجبها.</p>
-<h2>سؤال؟</h2>
-<p>راسلينا: <a href="mailto:contact@mohameds.net">contact@mohameds.net</a>. لا ترسلي إلينا بياناتكِ الصحية. · <a href="nilou-privacy.html#ar">الخصوصية</a></p>
-<p>نيلو لا يغني عن استشارة الطبيب، وليس وسيلة لمنع الحمل.</p>
-</section>
+        <section class="legal-page nilou-help" id="aide">
+            <div class="container-narrow">
+                <h2 class="nilou-help-title" data-page-i18n="title">Nilou : aide</h2>
+                <div class="legal-content">
+                    <p data-page-i18n="intro">Nilou t'aide à suivre ton cycle et à prendre soin de toi. Sans pub, sans compte : tes données restent sur ton téléphone.</p>
+                    <h2 data-page-i18n="k2">Je change de téléphone</h2>
+                    <p data-page-i18n="k3">Réglages → Exporter mes données, puis sur le nouveau téléphone : Réglages → Restaurer une sauvegarde. Ça marche aussi entre Android et iPhone.</p>
+                    <h2 data-page-i18n="k4">J'ai oublié mon code</h2>
+                    <p data-page-i18n="k5">Nous ne connaissons pas ton code et ne pouvons pas le retrouver. Si Face ID ou l'empreinte est activé, utilise-le. Sinon, il faut supprimer et réinstaller l'app (les données sont alors perdues, sauf si tu as un export).</p>
+                    <h2 data-page-i18n="k6">Les rappels n'arrivent pas</h2>
+                    <p data-page-i18n="k7">Vérifie que les notifications de Nilou sont autorisées dans les réglages du téléphone, et que le mode Concentration ne les bloque pas.</p>
+                    <h2 data-page-i18n="k8">Une question ?</h2>
+                    <p data-page-i18n="k9">Écris-nous : <a href="mailto:contact@mohameds.net">contact@mohameds.net</a>. Ne nous envoie pas tes données de santé. · <a href="nilou-privacy.html#fr">Confidentialité</a></p>
+                    <p data-page-i18n="k10">Nilou ne remplace pas un avis médical et n'est pas une méthode de contraception.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="container-narrow">
+                <h2 class="section-label" data-i18n="contact_title">Contact</h2>
+                <p class="contact-desc" data-i18n="contact_subtitle">Une idée de projet ? Écrivez-moi.</p>
+                <div class="social-row">
+                    <a href="tel:+33753418824" aria-label="Téléphone"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:contact@mohameds.net" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/in/mohamed-elhawawshi-6024a92a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/mosayedh8" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/mosayedh8" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@mosayedh8" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container-narrow footer-inner">
+            <p>&copy; 2026 Mohamed Sayed</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=7017"></script>
+    <script>
+        window.pageTranslations = {
+    "fr": {
+        "title": "Nilou : aide",
+        "intro": "Nilou t'aide à suivre ton cycle et à prendre soin de toi. Sans pub, sans compte : tes données restent sur ton téléphone.",
+        "k2": "Je change de téléphone",
+        "k3": "Réglages → Exporter mes données, puis sur le nouveau téléphone : Réglages → Restaurer une sauvegarde. Ça marche aussi entre Android et iPhone.",
+        "k4": "J'ai oublié mon code",
+        "k5": "Nous ne connaissons pas ton code et ne pouvons pas le retrouver. Si Face ID ou l'empreinte est activé, utilise-le. Sinon, il faut supprimer et réinstaller l'app (les données sont alors perdues, sauf si tu as un export).",
+        "k6": "Les rappels n'arrivent pas",
+        "k7": "Vérifie que les notifications de Nilou sont autorisées dans les réglages du téléphone, et que le mode Concentration ne les bloque pas.",
+        "k8": "Une question ?",
+        "k9": "Écris-nous : <a href=\"mailto:contact@mohameds.net\">contact@mohameds.net</a>. Ne nous envoie pas tes données de santé. · <a href=\"nilou-privacy.html#fr\">Confidentialité</a>",
+        "k10": "Nilou ne remplace pas un avis médical et n'est pas une méthode de contraception."
+    },
+    "en": {
+        "title": "Nilou: help",
+        "intro": "Nilou helps you track your cycle and take care of yourself. No ads, no account: your data stays on your phone.",
+        "k2": "I'm changing phones",
+        "k3": "Settings → Export my data, then on the new phone: Settings → Restore a backup. It also works between Android and iPhone.",
+        "k4": "I forgot my code",
+        "k5": "We don't know your code and can't recover it. If Face ID or fingerprint is on, use it. Otherwise, delete and reinstall the app (your data is then lost, unless you have an export).",
+        "k6": "Reminders don't arrive",
+        "k7": "Check that Nilou's notifications are allowed in your phone's settings, and that a Focus mode isn't blocking them.",
+        "k8": "A question?",
+        "k9": "Write to us: <a href=\"mailto:contact@mohameds.net\">contact@mohameds.net</a>. Please don't send us your health data. · <a href=\"nilou-privacy.html#en\">Privacy</a>",
+        "k10": "Nilou does not replace medical advice and is not a method of contraception."
+    },
+    "ar": {
+        "title": "نيلو: المساعدة",
+        "intro": "يساعدكِ نيلو على متابعة دورتكِ والعناية بنفسكِ. بلا إعلانات وبلا حساب: بياناتكِ تبقى على هاتفكِ.",
+        "k2": "سأغيّر هاتفي",
+        "k3": "الإعدادات ← تصدير بياناتي، ثم على الهاتف الجديد: الإعدادات ← استعادة نسخة احتياطية. يعمل ذلك أيضًا بين Android وiPhone.",
+        "k4": "نسيتُ الرمز",
+        "k5": "لا نعرف رمزكِ ولا يمكننا استرجاعه. إن كان Face ID أو البصمة مفعّلًا فاستخدميه. وإلا فعليكِ حذف التطبيق وتثبيته من جديد (وتضيع البيانات، إلا إذا كان لديكِ ملف تصدير).",
+        "k6": "التذكيرات لا تصل",
+        "k7": "تأكّدي أن إشعارات نيلو مسموح بها في إعدادات الهاتف، وأن وضع التركيز لا يحجبها.",
+        "k8": "سؤال؟",
+        "k9": "راسلينا: <a href=\"mailto:contact@mohameds.net\">contact@mohameds.net</a>. لا ترسلي إلينا بياناتكِ الصحية. · <a href=\"nilou-privacy.html#ar\">الخصوصية</a>",
+        "k10": "نيلو لا يغني عن استشارة الطبيب، وليس وسيلة لمنع الحمل."
+    }
+};
+        window.addEventListener('load', function () { var h = (location.hash || '').slice(1); if (/^(fr|en|ar)$/.test(h) && window.setLanguage) window.setLanguage(h, false); });
+    </script>
 </body>
 </html>
