@@ -5,7 +5,7 @@
     var APP_ID = '6759991511';
     var PKG = 'com.mohamed.zikr';
     // Jeton fournisseur App Store Connect (Analytics > Campagnes). Sans lui, Apple ignore ct=.
-    var APPLE_PT = '';
+    var APPLE_PT = '128616303';
     var PH_KEY = 'phc_ziUR5kcSr7ybw8vuKfBS8BszJD4yUx9eciuYj96tCWNB';
     var PH_URL = 'https://eu.i.posthog.com/i/v0/e/';
 
