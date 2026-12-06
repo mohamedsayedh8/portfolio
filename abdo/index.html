@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zikr — أذكار · قرآن · مواقيت الصلاة</title>
+    <meta name="description" content="حمّل تطبيق Zikr: أذكار الصباح والمساء مع العدّاد، القرآن الكريم، مواقيت الصلاة والأذان. Télécharge Zikr : adhkar, Coran, horaires de prière.">
+    <meta name="theme-color" content="#031a10">
+    <meta property="og:title" content="Zikr — أذكار · قرآن · مواقيت الصلاة">
+    <meta property="og:description" content="Adhkar · Coran · Prière — App Store & Google Play">
+    <meta property="og:image" content="https://mohameds.net/assets/images/zikr-og.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="apple-itunes-app" content="app-id=6759991511">
+    <link rel="icon" type="image/png" href="/assets/images/zikr-appicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/zikr-appicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Tajawal:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/assets/zikr-go/go.css">
+</head>
+<body data-src="abdo">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="lang" dir="ltr">
+        <button data-l="ar" class="on">AR</button><button data-l="fr">FR</button><button data-l="en">EN</button>
+    </div>
+    <main>
+        <div class="brand"><img src="/assets/images/zikr-appicon.png" alt="Zikr" width="60" height="60"><span>Zikr</span></div>
+        <h1 data-k="h1"></h1>
+        <div class="chips">
+            <span><i class="fa-solid fa-hands-praying"></i><b data-k="c1"></b></span>
+            <span><i class="fa-solid fa-book-quran"></i><b data-k="c2"></b></span>
+            <span><i class="fa-solid fa-mosque"></i><b data-k="c3"></b></span>
+            <span><i class="fa-solid fa-moon"></i><b data-k="c4"></b></span>
+        </div>
+        <div class="hero"><img src="/assets/images/zikr-go-hero.webp" alt="Zikr" width="843" height="900"></div>
+        <p class="opening"><span class="dot"></span><span data-k="opening"></span></p>
+        <div class="stores">
+            <a class="store ios" id="ios" href="https://apps.apple.com/app/id6759991511" rel="noopener">
+                <i class="fab fa-apple"></i><span><small>Download on the</small><b>App Store</b></span>
+            </a>
+            <a class="store android" id="android" href="https://play.google.com/store/apps/details?id=com.mohamed.zikr" rel="noopener">
+                <i class="fab fa-google-play"></i><span><small>GET IT ON</small><b>Google Play</b></span>
+            </a>
+        </div>
+        <p class="note"><i class="fa-solid fa-circle-check"></i> <span data-k="note"></span></p>
+        <div class="qr" id="qr" hidden>
+            <img alt="QR code" width="150" height="150">
+            <p data-k="qr"></p>
+        </div>
+    </main>
+    <script>
+        var T = {
+            ar: { dir: 'rtl', h1: 'أذكارك وقرآنك <em>ومواقيت صلاتك</em><br>في تطبيق واحد', c1: 'أذكار وعدّاد', c2: 'القرآن الكريم', c3: 'الصلاة والأذان', c4: 'رمضان', opening: 'جارٍ فتح المتجر…', note: 'مجاني · بالعربية والفرنسية والإنجليزية', qr: 'امسح الرمز بهاتفك' },
+            fr: { dir: 'ltr', h1: 'Tes adhkar, ton Coran <em>et tes horaires de prière</em><br>dans une seule app', c1: 'Adhkar et compteur', c2: 'Le Coran', c3: 'Prière et adhan', c4: 'Ramadan', opening: 'Ouverture du store…', note: 'Gratuit · en arabe, français et anglais', qr: 'Scanne avec ton téléphone' },
+            en: { dir: 'ltr', h1: 'Your adhkar, Quran <em>and prayer times</em><br>in one app', c1: 'Adhkar and counter', c2: 'The Quran', c3: 'Prayer and adhan', c4: 'Ramadan', opening: 'Opening the store…', note: 'Free · Arabic, French and English', qr: 'Scan with your phone' }
+        };
+        function setLang(l) {
+            var t = T[l] || T.ar;
+            document.documentElement.lang = l; document.documentElement.dir = t.dir;
+            document.querySelectorAll('[data-k]').forEach(function (el) { el.innerHTML = t[el.getAttribute('data-k')]; });
+            document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
+            try { localStorage.setItem('zikr_go_lang', l); } catch (e) {}
+        }
+        document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+        var saved = null; try { saved = localStorage.getItem('zikr_go_lang'); } catch (e) {}
+        var nav = (navigator.language || 'ar').slice(0, 2).toLowerCase();
+        setLang(saved || (T[nav] ? nav : 'ar'));
+    </script>
+    <script src="/assets/zikr-go/go.js"></script>
+</body>
+</html>

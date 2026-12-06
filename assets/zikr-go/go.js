@@ -1,5 +1,5 @@
 /* Lien universel Zikr : envoie chaque personne vers le bon store (iPhone -> App Store, Android -> Google Play)
-   et compte d'où elle vient. La source est donnée par <body data-src="..."> (bio, ajr, site...) ou ?s=...
+   et compte d'où elle vient. La source est donnée par <body data-src="..."> (bio, abdo...) ou ?s=..., le réseau (insta, tiktok...) est détecté tout seul ou forcé par ?c=...
    Suivi : PostHog (projet Zikr, UE), événements zikr_link_view et zikr_link_store_click. */
 (function () {
     var APP_ID = '6759991511';
@@ -17,8 +17,29 @@
     var platform = isIOS ? 'ios' : (isAndroid ? 'android' : 'desktop');
     var inApp = /Instagram|FBAN|FBAV|musical_ly|TikTok|BytedanceWebview|Snapchat|Twitter/i.test(ua);
 
-    var iosUrl = 'https://apps.apple.com/app/apple-store/id' + APP_ID + '?mt=8&ct=' + encodeURIComponent(src) + (APPLE_PT ? '&pt=' + APPLE_PT : '');
-    var refStr = 'utm_source=' + src + '&utm_medium=' + (src === 'bio' || src === 'site' ? 'organic' : 'influencer') + '&utm_campaign=lien_' + src;
+    // D'où vient la personne : ?c=insta forcé, sinon l'appli qui ouvre le lien (navigateur intégré), sinon le site d'avant.
+    function detectChannel() {
+        var c = (qs.get('c') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 15);
+        if (c) return c;
+        if (/Instagram/i.test(ua)) return 'insta';
+        if (/musical_ly|TikTok|Bytedance|trill/i.test(ua)) return 'tiktok';
+        if (/Snapchat/i.test(ua)) return 'snap';
+        if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'facebook';
+        if (/Twitter/i.test(ua)) return 'x';
+        if (/YouTube/i.test(ua)) return 'youtube';
+        if (/WhatsApp/i.test(ua)) return 'whatsapp';
+        if (/Telegram/i.test(ua)) return 'telegram';
+        var r = ''; try { r = new URL(document.referrer).hostname; } catch (e) {}
+        var map = [['instagram', 'insta'], ['tiktok', 'tiktok'], ['snapchat', 'snap'], ['facebook', 'facebook'], ['t.co', 'x'], ['x.com', 'x'],
+            ['twitter', 'x'], ['youtube', 'youtube'], ['youtu.be', 'youtube'], ['whatsapp', 'whatsapp'], ['t.me', 'telegram'], ['google', 'google']];
+        for (var i = 0; i < map.length; i++) if (r.indexOf(map[i][0]) >= 0) return map[i][1];
+        return r ? 'web' : 'direct';
+    }
+    var channel = detectChannel();
+    var campaign = (src + '_' + channel).slice(0, 40);
+
+    var iosUrl = 'https://apps.apple.com/app/apple-store/id' + APP_ID + '?mt=8&ct=' + encodeURIComponent(campaign) + (APPLE_PT ? '&pt=' + APPLE_PT : '');
+    var refStr = 'utm_source=' + src + '&utm_medium=' + channel + '&utm_campaign=lien_' + src;
     var androidUrl = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent(refStr);
 
     var did = null;
@@ -29,7 +50,7 @@
     }
 
     function track(event, extra) {
-        var props = { source: src, platform: platform, in_app_browser: inApp, referrer: document.referrer || null,
+        var props = { source: src, channel: channel, campaign: campaign, platform: platform, in_app_browser: inApp, referrer: document.referrer || null,
             lang: document.documentElement.lang, $current_url: location.href, $process_person_profile: false };
         for (var k in extra) props[k] = extra[k];
         var body = JSON.stringify({ api_key: PH_KEY, event: event, distinct_id: did, properties: props, timestamp: new Date().toISOString() });
