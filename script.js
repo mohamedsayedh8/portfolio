@@ -1,6 +1,10 @@
 // --- UI Translations ---
 const translations = {
     fr: {
+        name_first: 'Mohamed',
+        name_last: 'Sayed',
+        apps_kicker: 'Applications',
+        footer_apps: 'Les apps',
         skip_content: 'Aller au contenu',
         tour_launch: 'Visite guidée',
         tour_launch_aria: 'Lancer la visite guidée avec le personnage',
@@ -129,6 +133,10 @@ const translations = {
         journey_study_text: 'Première année de licence d’informatique, en parallèle du développement de mes produits.'
     },
     en: {
+        name_first: 'Mohamed',
+        name_last: 'Sayed',
+        apps_kicker: 'Apps',
+        footer_apps: 'The apps',
         skip_content: 'Skip to content',
         tour_launch: 'Guided tour',
         tour_launch_aria: 'Start the guided tour with the character',
@@ -257,6 +265,10 @@ const translations = {
         journey_study_text: 'First year of a computer science degree, alongside building my products.'
     },
     ar: {
+        name_first: 'محمد',
+        name_last: 'سيد',
+        apps_kicker: 'التطبيقات',
+        footer_apps: 'التطبيقات',
         skip_content: 'انتقل إلى المحتوى',
         tour_launch: 'جولة إرشادية',
         tour_launch_aria: 'ابدأ الجولة الإرشادية مع الشخصية',
@@ -564,6 +576,11 @@ window.setLanguage = function(lang, remember = true) {
         }
     });
 
+    document.querySelectorAll('[data-app-field="featuresText"]').forEach(el => {
+        const features = appsData[el.getAttribute('data-app')]?.features?.[lang];
+        if (features) el.textContent = features.join(' · ');
+    });
+
     document.querySelectorAll('[data-feature-list]').forEach(el => {
         const app = appsData[el.getAttribute('data-app')];
         const features = app?.features?.[lang];
@@ -625,77 +642,9 @@ window.resetThemeToSystem = function() {
     updateThemeButton();
 };
 
-let tourLoading = null;
-function loadTour() {
-    if (window.PortfolioTour) return Promise.resolve(window.PortfolioTour);
-    if (!tourLoading) {
-        tourLoading = new Promise((resolve, reject) => {
-            const link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = 'tour.css?v=7011';
-            document.head.appendChild(link);
-            const script = document.createElement('script');
-            script.src = 'tour.js?v=7013';
-            script.onload = () => resolve(window.PortfolioTour);
-            script.onerror = reject;
-            document.head.appendChild(script);
-        });
-    }
-    return tourLoading;
-}
-
-function initCommandPalette() {
-    const dialog = document.getElementById('command-dialog');
-    const input = document.getElementById('command-search');
-    const list = document.getElementById('command-items');
-    const opener = document.getElementById('command-open');
-    if (!dialog || !input || !list || !opener) return;
-    if (window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches) return;
-    const commands = [
-        ['projects','command_projects','fa-grid-2'], ['journey','command_journey','fa-route'],
-        ['about','command_about','fa-user'], ['contact','command_contact','fa-paper-plane'],
-        ['lang-fr','command_french','fa-globe'], ['lang-en','command_english','fa-globe'],
-        ['lang-ar','command_arabic','fa-globe'], ['theme','command_theme','fa-circle-half-stroke'], ['theme-auto','command_theme_auto','fa-wand-magic-sparkles'],
-        ['zikr','command_zikr','fa-mobile-screen-button'], ['kinto','command_kinto','fa-mobile-screen-button'], ['clipglot','command_clipglot','fa-keyboard'], ['yumii','command_yumii','fa-utensils'], ['nilou','command_nilou','fa-spa'],
-        
-        ['email','command_copy_email','fa-copy'], ['top','command_top','fa-arrow-up']
-    ];
-    let active = 0;
-    const label = (key) => (translations[currentLang] || translations.fr)[key];
-    const render = () => {
-        const matches = commands.filter(([,key]) => label(key).toLocaleLowerCase().includes(input.value.trim().toLocaleLowerCase()));
-        list.innerHTML = matches.length ? matches.map(([id,key,icon], index) => `<button class="command-item${index === active ? ' is-active' : ''}" type="button" data-command="${id}"><i class="fa-solid ${icon}" aria-hidden="true"></i><span>${label(key)}</span><kbd>${index < 9 ? index + 1 : ''}</kbd></button>`).join('') : `<p class="command-empty">${label('command_no_results')}</p>`;
-        list.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => run(button.dataset.command)));
-    };
-    const open = () => { input.value = ''; active = 0; render(); dialog.showModal(); requestAnimationFrame(() => input.focus()); };
-    const run = async id => {
-        dialog.close();
-        const routes = {projects:'#projects',journey:'#journey',about:'#about',contact:'#contact',zikr:'zikr.html',kinto:'kinto.html',clipglot:'clipglot.html',yumii:'yumii.html',nilou:'nilou.html',top:'#top'};
-        if (routes[id]) { location.href = routes[id]; return; }
-        if (id.startsWith('lang-')) { window.setLanguage(id.slice(5)); return; }
-        if (id === 'theme') { window.toggleTheme(); return; }
-        if (id === 'theme-auto') { window.resetThemeToSystem(); return; }
-        if (id === 'email') {
-            try { await navigator.clipboard.writeText('contact@mohameds.net'); }
-            catch { location.href = 'mailto:contact@mohameds.net'; }
-            opener.setAttribute('aria-label', label('command_copied'));
-            window.setTimeout(() => opener.setAttribute('aria-label', label('command_open')), 1600);
-        }
-    };
-    opener.addEventListener('click', open);
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    input.addEventListener('input', () => { active = 0; render(); });
-    input.addEventListener('keydown', event => {
-        const items = [...list.querySelectorAll('[data-command]')];
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-            event.preventDefault(); active = (active + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(items.length, 1); render();
-        } else if (event.key === 'Enter' && items.length) { event.preventDefault(); run(items[active]?.dataset.command || items[0].dataset.command); }
-    });
-    document.addEventListener('keydown', event => {
-        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); dialog.open ? dialog.close() : open(); }
-        if (dialog.open && event.key === 'Escape') dialog.close();
-    });
-    render();
+// --- Icônes (assets/icons.svg) ---
+function ic(name, cls = '') {
+    return `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${name}"></use></svg>`;
 }
 
 // --- Badges officiels App Store / Google Play (images servies par Apple et Google) ---
@@ -708,7 +657,7 @@ const BADGE_ALT = {
     google: { fr: 'Disponible sur Google Play', en: 'Get it on Google Play', ar: 'متوفر على Google Play' }
 };
 function storeBadges(app, name) {
-    const one = (store, url) => url ? `<a class="store-badge store-badge-${store}" href="${url}" target="_blank" rel="noopener"><img data-badge="${store}" src="${BADGE_SRC[store][currentLang]}" alt="${BADGE_ALT[store][currentLang]} — ${name}" width="${store === 'apple' ? 132 : 155}" height="${store === 'apple' ? 44 : 60}" loading="lazy" decoding="async"></a>` : '';
+    const one = (store, url) => url ? `<a class="store-badge store-badge-${store}" href="${url}" target="_blank" rel="noopener"><img data-badge="${store}" src="${BADGE_SRC[store][currentLang]}" alt="${BADGE_ALT[store][currentLang]} — ${name}" width="${store === 'apple' ? 132 : 155}" height="${store === 'apple' ? 44 : 60}" decoding="async"></a>` : '';
     const html = one('apple', app.appStore) + one('google', app.googlePlay);
     return html ? `<div class="store-badges">${html}</div>` : '';
 }
@@ -720,100 +669,78 @@ document.addEventListener('portfolio:lang', event => {
     });
 });
 
-// --- Render home app cards ---
+// --- Accueil : liste des apps (façon sommaire) ---
 function renderAppCards() {
-    const grid = document.getElementById('apps-grid');
-    if (!grid) return;
-
-    grid.innerHTML = Object.keys(appsData).map(id => {
+    const list = document.getElementById('apps-grid');
+    if (!list) return;
+    const t = translations[currentLang];
+    list.innerHTML = Object.keys(appsData).map((id, index) => {
         const app = appsData[id];
-        const name = app.name || id.charAt(0).toUpperCase() + id.slice(1);
-        const preview = app.visualMode === 'cover'
-            ? `<div class="project-preview project-preview-cover"><img src="${app.screenshot}" alt="${name}" loading="lazy"></div>`
-            : `<div class="project-preview project-preview-device"><div class="iphone-mockup"><div class="screen"><img class="project-preview-slide" src="${app.screenshots[0]}" alt="${name}" loading="lazy" decoding="async"></div></div></div>`;
-        return `
-            <article class="app-card" data-reveal data-tilt style="--reveal-delay: ${Object.keys(appsData).indexOf(id) * 110}ms">
-                <div class="app-card-inner">
-                    ${preview}
-                    <span class="app-card-status ${app.appStore || app.googlePlay ? 'is-live' : 'is-soon'}" data-i18n="${app.appStore || app.googlePlay ? 'status_live' : 'status_soon'}">${translations[currentLang][app.appStore || app.googlePlay ? 'status_live' : 'status_soon']}</span>
-                    <span class="app-card-category" data-app="${id}" data-app-field="category">${app.category[currentLang]}</span>
-                    <h3 class="app-card-name"><img class="app-card-icon" src="${app.icon}" alt="" width="64" height="64" loading="lazy" decoding="async">${name}</h3>
-                    <p class="app-card-tagline" data-app="${id}" data-app-field="tagline">${app.tagline[currentLang]}</p>
-                    <p class="app-card-description" data-app="${id}" data-app-field="description">${app.description[currentLang]}</p>
-                    <ul class="app-card-features" data-app="${id}" data-feature-list aria-label="${name}">${app.features[currentLang].map(feature => `<li>${feature}</li>`).join('')}</ul>
-                    <div class="app-card-foot">${storeBadges(app, name)}<a class="app-card-link" href="${id}.html" aria-label="${name}"><span data-i18n="project_open">Découvrir le projet</span><i class="fa-solid fa-arrow-right"></i></a></div>
-                </div>
-            </article>
-        `;
+        const live = Boolean(app.appStore || app.googlePlay);
+        return `<li data-reveal style="--reveal-delay:${index * 70}ms">
+            <a class="app-row" href="${id}.html">
+                <img class="app-row-icon" src="${app.icon}" alt="" width="58" height="58" loading="lazy" decoding="async">
+                <span class="app-row-name">${app.name}<span class="pill${live ? ' is-live' : ''}" data-i18n="${live ? 'status_live' : 'status_soon'}">${t[live ? 'status_live' : 'status_soon']}</span></span>
+                <span class="app-row-tag" data-app="${id}" data-app-field="tagline">${app.tagline[currentLang]}</span>
+                <span class="app-row-meta" data-app="${id}" data-app-field="featuresText">${app.features[currentLang].join(' · ')}</span>
+                ${ic('arrow-right', 'app-row-arrow flip')}
+            </a>
+        </li>`;
     }).join('');
 }
 
-
-// --- Render an app detail page ---
+// --- Page d'une app ---
 function renderAppDetail() {
     const root = document.getElementById('app-detail');
     if (!root) return;
-
     const appId = root.getAttribute('data-app');
     const app = appsData[appId];
     if (!app) return;
 
-    const name = app.name || appId.charAt(0).toUpperCase() + appId.slice(1);
+    const name = app.name || appId;
+    const t = translations[currentLang];
     const kickerKey = app.kind === 'web' ? 'screens_kicker_web' : 'screens_kicker';
+    const shots = app.screenshots || [app.screenshot];
+    const media = app.visualMode === 'cover'
+        ? `<div class="app-cover"><img src="${app.screenshot}" alt="${name}"></div>`
+        : `<div class="app-stage" aria-hidden="true"><div class="phone"><span class="phone-island"></span><div class="phone-screen">${shots.map((image, i) => `<img class="${i === 0 ? 'is-on' : ''}" src="${image}" alt="" width="390" height="848" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div></div></div>`;
 
     root.innerHTML = `
-        <div class="app-hero-head app-hero-info">
-            <img class="app-icon-lg" src="${app.icon}" alt="${name}">
-            <h1>${name}</h1>
-            <p class="tagline" data-app="${appId}" data-app-field="tagline">${app.tagline[currentLang]}</p>
-            <div class="install-row">
-                ${app.website ? `<a class="install-btn" href="${app.website}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="link_website">Visiter le site</span></a>` : ''}
-                ${storeBadges(app, app.name || appId)}
+        <div class="app-hero">
+            <div class="app-hero-text">
+                <img class="app-hero-icon" src="${app.icon}" alt="" width="84" height="84">
+                <h1>${name}</h1>
+                <p class="app-tagline" data-app="${appId}" data-app-field="tagline">${app.tagline[currentLang]}</p>
+                <p class="app-description" data-app="${appId}" data-app-field="description">${app.description[currentLang]}</p>
+                <ul class="app-features" data-app="${appId}" data-feature-list aria-label="${name}">${app.features[currentLang].map(feature => `<li>${feature}</li>`).join('')}</ul>
+                ${app.free ? ['free', 'premium', 'extras'].filter(f => app[f]).map(f => `<p class="app-tier" data-app="${appId}" data-app-field="${f}">${app[f][currentLang]}</p>`).join('') : ''}
+                ${app.website ? `<a class="btn btn-primary app-site-btn" href="${app.website}" target="_blank" rel="noopener"><span data-i18n="link_website">${t.link_website}</span>${ic('arrow-up-right')}</a>` : ''}
+                ${storeBadges(app, name)}
+                ${app.note ? `<p class="app-note" data-app="${appId}" data-app-field="note">${app.note[currentLang]}</p>` : ''}
+                ${app.privacy || app.terms ? `<nav class="app-legal" aria-label="${name}">
+                    ${app.privacy ? `<a href="${app.privacy}" data-i18n="link_privacy">${t.link_privacy}</a>` : ''}
+                    ${app.terms ? `<a href="${app.terms}" data-i18n="link_terms">${t.link_terms}</a>` : ''}
+                    ${app.deleteAccount ? `<a href="${app.deleteAccount}" data-i18n="link_delete">${t.link_delete}</a>` : ''}
+                </nav>` : ''}
             </div>
-            ${app.note ? `<p class="project-note" data-app="${appId}" data-app-field="note">${app.note[currentLang]}</p>` : ''}
+            ${media}
         </div>
-        <div class="app-hero-media">
-            ${app.visualMode === 'cover'
-                ? `<div class="app-hero-cover"><img src="${app.screenshot}" alt="${name}"></div>`
-                : `<div class="sc-stage" style="--app:${app.color}" aria-hidden="true">
-                    <div class="sc-glow"></div>
-                    <div class="sc-device sc-side sc-l"><div class="sc-screen"><img src="${app.screenshots[1] || app.screenshots[0]}" alt="" width="390" height="848" decoding="async"></div></div>
-                    <div class="sc-device sc-side sc-r"><div class="sc-screen"><img src="${app.screenshots[2] || app.screenshots[0]}" alt="" width="390" height="848" decoding="async"></div></div>
-                    <div class="sc-device sc-main"><span class="sc-island"></span><div class="sc-screen">${app.screenshots.map((image, i) => `<img class="sc-slide${i === 0 ? ' is-on' : ''}" src="${image}" alt="${i === 0 ? name : ''}" width="390" height="848" decoding="async">`).join('')}</div></div>
-                  </div>`}
-        </div>
-        <div class="app-hero-body app-hero-info">
-            <p class="app-description" data-app="${appId}" data-app-field="description">${app.description[currentLang]}</p>
-            ${app.free ? `<p class="app-tier" data-app="${appId}" data-app-field="free">${app.free[currentLang]}</p><p class="app-tier" data-app="${appId}" data-app-field="premium">${app.premium[currentLang]}</p><p class="app-tier" data-app="${appId}" data-app-field="extras">${app.extras[currentLang]}</p>` : ''}
-            <ul class="feature-list" data-app="${appId}" data-feature-list aria-label="${name}">${app.features[currentLang].map(feature => `<li>${feature}</li>`).join('')}</ul>
-            ${app.privacy && app.terms ? `<div class="legal-row">
-                <a href="${app.privacy}" data-i18n="link_privacy">Confidentialité</a>
-                <a href="${app.terms}" data-i18n="link_terms">Conditions</a>
-                ${app.deleteAccount ? `<a href="${app.deleteAccount}" data-i18n="link_delete">Suppression du compte</a>` : ''}
-            </div>` : ''}
-        </div>
-        <section class="app-gallery" aria-label="${name} — captures d’écran">
-            <div class="app-gallery-heading"><span class="eyebrow" data-i18n="${kickerKey}">Aperçu de l’application</span><h2 data-i18n="screens_title">Pensée dans chaque détail.</h2></div>
-            <div class="app-gallery-grid">${app.screenshots.map((image, index) => `<figure data-reveal data-gallery-index="${index}" role="button" tabindex="0" aria-label="${translations[currentLang].gallery_open} — ${index + 1}" style="--reveal-delay:${index * 100}ms"><div class="iphone-mockup"><div class="screen"><img src="${image}" alt="${name} — écran ${index + 1}" loading="lazy"></div></div></figure>`).join('')}</div>
+        <section class="gallery" aria-label="${name}">
+            <div class="section-head"><h2 class="h2" data-i18n="screens_title">${t.screens_title}</h2><span class="kicker" data-i18n="${kickerKey}">${t[kickerKey]}</span></div>
+            <div class="gallery-grid app-gallery-grid">${shots.map((image, index) => `<figure data-reveal data-gallery-index="${index}" role="button" tabindex="0" aria-label="${t.gallery_open} — ${index + 1}" style="--reveal-delay:${index * 90}ms"><img src="${image}" alt="${name} — ${index + 1}" width="390" height="848" loading="lazy" decoding="async"></figure>`).join('')}</div>
         </section>
     `;
 
     document.title = `${name} — Mohamed Sayed`;
     document.body.classList.add('app-page');
-    document.documentElement.style.setProperty('--app', app.color || '#1fb86a');
-    const stage = root.querySelector('.sc-stage');
-    if (stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const slides = stage.querySelectorAll('.sc-slide');
+    document.documentElement.style.setProperty('--app', app.color || '#0f6b4a');
+
+    const slides = root.querySelectorAll('.phone-screen img');
+    if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let cur = 0, timer = 0;
-        const play = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => { slides[cur].classList.remove('is-on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('is-on'); }, 3200); };
+        const play = () => { clearInterval(timer); timer = setInterval(() => { slides[cur].classList.remove('is-on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('is-on'); }, 3400); };
         document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
         play();
-        // le téléphone suit le pointeur (ordinateur)
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            const main = stage.querySelector('.sc-main');
-            stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); main.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 16).toFixed(1) + 'deg'); main.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 12).toFixed(1) + 'deg'); });
-            stage.addEventListener('pointerleave', () => { main.style.removeProperty('--ry'); main.style.removeProperty('--rx'); });
-        }
     }
 }
 
@@ -828,12 +755,12 @@ function initProjectLightbox() {
     dialog.className = 'gallery-lightbox';
     dialog.innerHTML = `
         <div class="gallery-lightbox-shell">
-            <button class="lightbox-close" type="button"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <button class="lightbox-close" type="button">${ic('close')}</button>
             <div class="lightbox-stage"><img class="lightbox-image" alt="" draggable="false"></div>
             <div class="lightbox-footer">
-                <button class="lightbox-arrow lightbox-previous" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button class="lightbox-arrow lightbox-previous" type="button">${ic('arrow-left')}</button>
                 <span class="lightbox-counter" aria-live="polite"></span>
-                <button class="lightbox-arrow lightbox-next" type="button"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                <button class="lightbox-arrow lightbox-next" type="button">${ic('arrow-right')}</button>
             </div>
         </div>`;
     dialog.setAttribute('aria-label', translations[currentLang].gallery_dialog_label);
@@ -955,11 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAppCards();
     renderAppDetail();
     initProjectLightbox();
-    initCommandPalette();
-    document.getElementById('tour-launcher')?.addEventListener('click', () => { loadTour().then(tour => tour.open()).catch(() => {}); });
-    let questOn = false;
-    try { questOn = localStorage.getItem('tourQuest') === 'true'; } catch (e) {}
-    if (questOn) loadTour().then(tour => tour.resumeQuest()).catch(() => {});
+    document.documentElement.classList.remove('pre-dark');
     const copyButton = document.getElementById('contact-copy');
     copyButton?.addEventListener('click', async () => {
         const status = document.getElementById('contact-copy-status');
@@ -977,8 +900,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
     if (navbar) {
         let previousScrollY = window.scrollY;
+        const markScrolled = () => navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+        markScrolled();
+        window.addEventListener('scroll', markScrolled, { passive: true });
         window.addEventListener('scroll', () => {
-            if (window.innerWidth > 620) return;
+            if (window.innerWidth > 720) return;
             const currentScrollY = Math.max(0, window.scrollY);
             if (currentScrollY < 56 || currentScrollY < previousScrollY - 5) {
                 navbar.classList.remove('nav-hidden');
