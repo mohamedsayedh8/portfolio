@@ -545,6 +545,7 @@ window.setLanguage = function(lang, remember = true) {
         btn.classList.toggle('active', selected);
         btn.setAttribute('aria-pressed', String(selected));
     });
+    moveLangPill();
     updateThemeButton(lang);
 
     const t = translations[lang] || translations.en;
@@ -668,6 +669,19 @@ document.addEventListener('portfolio:lang', event => {
         img.alt = (BADGE_ALT[store][event.detail] || BADGE_ALT[store].fr) + img.alt.slice(img.alt.indexOf(' — '));
     });
 });
+
+// --- Sélecteur de langue : la pastille glisse vers la langue choisie ---
+function moveLangPill() {
+    document.querySelectorAll('.lang-switcher').forEach(group => {
+        const active = group.querySelector('.lang-btn.active');
+        if (!active || !active.offsetWidth) return;
+        group.style.setProperty('--x', `${active.offsetLeft}px`);
+        group.style.setProperty('--w', `${active.offsetWidth}px`);
+        group.classList.add('has-pill');
+    });
+}
+window.addEventListener('resize', moveLangPill);
+document.fonts?.ready.then(moveLangPill);
 
 // --- Accueil : les icônes du héros suivent doucement la souris (ordinateur seulement) ---
 const canAnimatePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
