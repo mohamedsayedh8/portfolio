@@ -43,8 +43,8 @@
     root.innerHTML =
         '<div class="zt-grid">' +
         '<article class="zt-card" id="zt-prayer">' +
-        '  <h2 class="zt-h"><i class="fa-solid fa-mosque"></i><span data-t="pt_title"></span></h2>' +
-        '  <div class="zt-loc"><button class="zt-btn" id="zt-locate"><i class="fa-solid fa-location-crosshairs"></i><span data-t="pt_locate"></span></button>' +
+        '  <h2 class="zt-h"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#clock"></use></svg><span data-t="pt_title"></span></h2>' +
+        '  <div class="zt-loc"><button class="zt-btn" id="zt-locate"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#locate"></use></svg><span data-t="pt_locate"></span></button>' +
         '  <form id="zt-cityform" class="zt-city"><input id="zt-city" autocomplete="address-level2"><button class="zt-btn ghost" type="submit" data-t="pt_go"></button></form></div>' +
         '  <p class="zt-place" id="zt-place"></p>' +
         '  <div class="zt-next" id="zt-next" hidden><span data-t="pt_next"></span><b id="zt-next-name"></b><span id="zt-next-in"></span></div>' +
@@ -52,16 +52,16 @@
         '  <p class="zt-hint" data-t="pt_hint"></p>' +
         '</article>' +
         '<article class="zt-card" id="zt-quran">' +
-        '  <h2 class="zt-h"><i class="fa-solid fa-book-quran"></i><span data-t="q_title"></span></h2>' +
+        '  <h2 class="zt-h"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#book"></use></svg><span data-t="q_title"></span></h2>' +
         '  <div class="zt-qbar"><select id="zt-surah" aria-label="Sourate"></select>' +
-        '  <button class="zt-btn" id="zt-play"><i class="fa-solid fa-play"></i><span data-t="q_listen"></span></button></div>' +
+        '  <button class="zt-btn" id="zt-play"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg><span data-t="q_listen"></span></button></div>' +
         '  <label class="zt-toggle" id="zt-transwrap"><input type="checkbox" id="zt-trans"> <span data-t="q_trans"></span></label>' +
         '  <p class="zt-hint" data-t="q_tap"></p>' +
         '  <div class="zt-text" id="zt-text" dir="rtl" lang="ar"></div>' +
         '  <audio id="zt-audio" preload="none"></audio>' +
         '</article>' +
         '</div>' +
-        '<div class="zt-cta"><p data-t="cta"></p><a class="zt-btn big" href="/z/?s=site_zikr"><i class="fa-solid fa-download"></i><span data-t="cta_btn"></span></a></div>';
+        '<div class="zt-cta"><p data-t="cta"></p><a class="zt-btn big" href="/z/?s=site_zikr"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg><span data-t="cta_btn"></span></a></div>';
 
     function paint() {
         root.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
@@ -180,7 +180,7 @@
         }).catch(function () { box.textContent = t('q_err'); });
     }
     function setPlayUi(on) {
-        playBtn.querySelector('i').className = on ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+        playBtn.querySelector('use').setAttribute('href', '/assets/icons.svg#' + (on ? 'pause' : 'play'));
         playBtn.querySelector('span').textContent = on ? t('q_pause') : t('q_listen');
     }
     function stopAudio() { audio.pause(); playingAyah = null; setPlayUi(false); root.querySelectorAll('.zt-ayah.on').forEach(function (e) { e.classList.remove('on'); }); }
