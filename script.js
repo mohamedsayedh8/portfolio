@@ -692,6 +692,59 @@ function initHeroParallax() {
     hero.addEventListener('pointerleave', () => aim(0, 0));
 }
 
+// --- Accueil : aperçu d'écran de l'app qui suit la souris sur la liste ---
+function initRowPreview() {
+    const list = document.getElementById('apps-grid');
+    if (!list || !canAnimatePointer()) return;
+    const preview = document.createElement('div');
+    preview.className = 'row-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = Object.keys(appsData).map(id => {
+        const shot = (appsData[id].screenshots || [appsData[id].screenshot])[0];
+        return `<img data-for="${id}" src="${shot}" alt="" loading="lazy" decoding="async">`;
+    }).join('');
+    document.body.appendChild(preview);
+    let tx = 0, ty = 0, x = 0, y = 0, frame = 0, current = null;
+    const place = () => {
+        x += (tx - x) * 0.16;
+        y += (ty - y) * 0.16;
+        preview.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        frame = current || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5 ? requestAnimationFrame(place) : 0;
+    };
+    const aim = event => {
+        const rtl = document.documentElement.dir === 'rtl';
+        const w = preview.offsetWidth, h = preview.offsetHeight;
+        let nx = rtl ? event.clientX - w - 56 : event.clientX + 56;
+        if (nx + w > window.innerWidth - 16) nx = event.clientX - w - 56;
+        if (nx < 16) nx = event.clientX + 56;
+        tx = nx;
+        ty = Math.min(Math.max(event.clientY - h / 2, 16), window.innerHeight - h - 16);
+    };
+    const show = (row, event) => {
+        const id = row.dataset.appId;
+        if (current === id) return;
+        if (!current) { aim(event); x = tx; y = ty; }
+        current = id;
+        preview.style.setProperty('--c', appsData[id].color);
+        preview.querySelectorAll('img').forEach(img => img.classList.toggle('is-on', img.dataset.for === id));
+        preview.classList.add('is-on');
+        if (!frame) frame = requestAnimationFrame(place);
+    };
+    list.addEventListener('pointerover', event => {
+        const row = event.target.closest('.app-row');
+        if (row) show(row, event);
+    });
+    list.addEventListener('pointermove', event => {
+        const row = event.target.closest('.app-row');
+        if (row) { show(row, event); aim(event); }
+    });
+    list.addEventListener('pointerleave', () => {
+        current = null;
+        preview.classList.remove('is-on');
+    });
+    window.addEventListener('scroll', () => { if (current) { current = null; preview.classList.remove('is-on'); } }, { passive: true });
+}
+
 // --- Accueil : liste des apps (façon sommaire) ---
 function renderAppCards() {
     const list = document.getElementById('apps-grid');
@@ -701,7 +754,7 @@ function renderAppCards() {
         const app = appsData[id];
         const live = Boolean(app.appStore || app.googlePlay);
         return `<li data-reveal style="--reveal-delay:${index * 70}ms">
-            <a class="app-row" href="${id}.html">
+            <a class="app-row" href="${id}.html" data-app-id="${id}" style="--c:${app.color}">
                 <img class="app-row-icon" src="${app.icon}" alt="" width="58" height="58" loading="lazy" decoding="async">
                 <span class="app-row-name">${app.name}<span class="pill${live ? ' is-live' : ''}" data-i18n="${live ? 'status_live' : 'status_soon'}">${t[live ? 'status_live' : 'status_soon']}</span></span>
                 <span class="app-row-tag" data-app="${id}" data-app-field="tagline">${app.tagline[currentLang]}</span>
@@ -939,6 +992,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initHeroParallax();
+    initRowPreview();
     // Reveal content as it enters the viewport, with a graceful fallback.
     document.documentElement.classList.add('motion-ready');
     const revealItems = document.querySelectorAll('[data-reveal]');
