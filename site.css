@@ -286,6 +286,7 @@ html[dir="rtl"] .lightbox-arrow .icon { transform: scaleX(-1); }
 /* Outils Zikr (horaires + Coran) */
 .zikr-tools { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
 .zikr-tools .zt-card { border-radius: var(--radius); }
+.zikr-tools input, .zikr-tools select { border-color: color-mix(in srgb, var(--ink) 32%, var(--bg)); }
 .zikr-tools .zt-h { font: 400 30px/1.1 var(--serif); }
 .zikr-tools .zt-h .icon { width: 22px; height: 22px; color: var(--accent); }
 .zikr-tools .zt-btn { border-radius: 999px; font-family: var(--sans); }

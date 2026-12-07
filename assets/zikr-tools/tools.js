@@ -65,7 +65,7 @@
 
     function paint() {
         root.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
-        document.getElementById('zt-city').placeholder = t('pt_city');
+        var city = document.getElementById('zt-city'); city.placeholder = t('pt_city'); city.setAttribute('aria-label', t('pt_city'));
         document.getElementById('zt-transwrap').hidden = !TRANS[lang];
         if (lastTimes) renderTimes(lastTimes);
     }
