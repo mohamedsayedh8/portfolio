@@ -669,6 +669,29 @@ document.addEventListener('portfolio:lang', event => {
     });
 });
 
+// --- Accueil : les icônes du héros suivent doucement la souris (ordinateur seulement) ---
+const canAnimatePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initHeroParallax() {
+    const hero = document.querySelector('.hero');
+    if (!hero || !hero.querySelector('.hero-float') || !canAnimatePointer()) return;
+    let tx = 0, ty = 0, x = 0, y = 0, frame = 0;
+    const step = () => {
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        hero.style.setProperty('--mx', x.toFixed(3));
+        hero.style.setProperty('--my', y.toFixed(3));
+        frame = Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002 ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (nx, ny) => { tx = nx; ty = ny; if (!frame) frame = requestAnimationFrame(step); };
+    hero.addEventListener('pointermove', event => {
+        const box = hero.getBoundingClientRect();
+        aim(((event.clientX - box.left) / box.width - 0.5) * 2, ((event.clientY - box.top) / box.height - 0.5) * 2);
+    });
+    hero.addEventListener('pointerleave', () => aim(0, 0));
+}
+
 // --- Accueil : liste des apps (façon sommaire) ---
 function renderAppCards() {
     const list = document.getElementById('apps-grid');
@@ -915,6 +938,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
+    initHeroParallax();
     // Reveal content as it enters the viewport, with a graceful fallback.
     document.documentElement.classList.add('motion-ready');
     const revealItems = document.querySelectorAll('[data-reveal]');

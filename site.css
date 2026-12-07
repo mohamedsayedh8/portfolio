@@ -130,7 +130,7 @@ body.dark-mode .theme-btn .i-moon, html.pre-dark .theme-btn .i-moon { display: n
 .text-link:hover { border-color: currentColor; }
 
 /* ---------- Accueil : héros ---------- */
-.hero { padding-block: clamp(56px, 11vw, 136px) clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--line); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(56px, 11vw, 136px) clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--line); }
 .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
 .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .status-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; animation: pulse 2.6s ease-out infinite; }
@@ -143,6 +143,37 @@ html[lang="ar"] .hero-name em { font-style: normal; font-weight: 400; }
 .hero-lead { font-size: clamp(19px, 2vw, 23px); line-height: 1.45; max-width: 32ch; }
 .hero-role { margin-top: 12px; color: var(--muted); max-width: 44ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+
+/* Fond vivant : lueurs aux couleurs des apps qui bougent lentement */
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.glow { position: absolute; width: min(720px, 60vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--g) var(--gs, 22%), transparent), transparent); will-change: transform; }
+body.dark-mode .glow, html.pre-dark .glow { --gs: 20%; }
+.glow-1 { --g: #1fb86a; top: -28%; inset-inline-end: -14%; animation: drift-1 22s ease-in-out infinite alternate; }
+.glow-2 { --g: #5b63ff; top: 18%; inset-inline-end: 24%; width: min(560px, 48vw); animation: drift-2 27s ease-in-out infinite alternate; }
+.glow-3 { --g: #ff5c8a; bottom: -42%; inset-inline-start: -16%; animation: drift-3 19s ease-in-out infinite alternate; }
+@keyframes drift-1 { to { transform: translate(-9%, 14%) scale(1.12); } }
+@keyframes drift-2 { to { transform: translate(12%, -10%) scale(.9); } }
+@keyframes drift-3 { to { transform: translate(14%, -12%) scale(1.15); } }
+
+/* Titre : chaque mot monte à son tour */
+.hero-title { position: relative; }
+.hero-name .w { display: inline-block; overflow: hidden; padding: 0 .08em .16em; margin: 0 -.08em -.16em; vertical-align: top; }
+.hero-name .w > * { display: inline-block; animation: word-up 1.1s var(--ease) both; }
+.hero-name .w + .w > * { animation-delay: .14s; }
+@keyframes word-up { from { transform: translateY(105%) rotate(4deg); } }
+
+/* Icônes des apps qui flottent */
+.hero-float { position: absolute; inset-inline-end: 0; bottom: 92%; width: min(420px, 42%); height: clamp(130px, 13vw, 180px); pointer-events: none; }
+.fl { position: absolute; width: var(--s); height: var(--s); translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px); animation: fl-in .9s var(--ease) both; }
+.fl img { display: block; max-width: none; width: var(--s); height: var(--s); border-radius: 23%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 18px 34px -14px color-mix(in srgb, var(--c) 75%, transparent); animation: bob var(--t, 7s) ease-in-out infinite alternate; }
+.fl-1 { --s: 74px; --t: 7s; inset-inline-end: 4%; top: 8%; animation-delay: .35s; }
+.fl-2 { --s: 60px; --t: 8.5s; inset-inline-end: 30%; top: 40%; animation-delay: .45s; }
+.fl-3 { --s: 52px; --t: 6.2s; inset-inline-end: 54%; top: 4%; animation-delay: .55s; }
+.fl-4 { --s: 66px; --t: 9s; inset-inline-end: 76%; top: 46%; animation-delay: .65s; }
+.fl-5 { --s: 48px; --t: 7.6s; inset-inline-end: 96%; top: 10%; animation-delay: .75s; }
+.fl-2 img { animation-delay: -2s; } .fl-3 img { animation-delay: -4s; } .fl-4 img { animation-delay: -1s; } .fl-5 img { animation-delay: -3s; }
+@keyframes bob { from { transform: translateY(-7px) rotate(-5deg); } to { transform: translateY(7px) rotate(4deg); } }
+@keyframes fl-in { from { opacity: 0; transform: scale(.6) translateY(16px); } }
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(64px, 9vw, 120px); }
@@ -344,6 +375,9 @@ html[lang="ar"] .legal-page h1 { line-height: 1.35; letter-spacing: 0; }
     .hero-row { grid-template-columns: 1fr; gap: 28px; }
     .hero-actions { justify-content: flex-start; }
     .hero-actions .btn { flex: 1 1 auto; }
+    .hero-float { position: static; display: flex; align-items: center; gap: 14px; width: auto; height: auto; margin-top: 22px; }
+    .hero-float .fl { position: relative; inset: auto; --s: 42px; }
+    .glow { width: 110vw; }
     .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
     .section-head .kicker { order: -1; }
     .app-row { grid-template-columns: 52px minmax(0, 1fr) 18px; gap: 4px 16px; padding-block: 18px; }
