@@ -2,36 +2,56 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>
+        (() => {
+            const supported = ['fr', 'en', 'ar'];
+            let lang = '', theme = '';
+            try { lang = localStorage.getItem('lang-manual') || ''; theme = localStorage.getItem('theme') || ''; } catch (e) {}
+            if (!supported.includes(lang)) {
+                const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || 'fr'];
+                lang = prefs.map(v => v.toLowerCase().split('-')[0]).find(v => supported.includes(v)) || 'fr';
+            }
+            const root = document.documentElement;
+            root.lang = lang;
+            root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            if (theme === 'dark' || (!theme && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('pre-dark');
+        })();
+    </script>
     <title>Suppression de compte — Zikr</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=7015">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="/site.css?v=1">
 </head>
 <body>
+    <a class="skip-link" href="#top" data-i18n="skip_content">Aller au contenu</a>
 
-    <nav id="navbar">
-        <div class="container nav-inner">
-            <a href="index.html" class="logo">Mohamed Sayed</a>
-            <div class="nav-controls">
-                <div class="lang-switcher">
-                    <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">FR</button>
-                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-                    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+    <header class="site-header" id="navbar">
+        <div class="wrap nav">
+            <a class="brand" href="/" aria-label="Mohamed Sayed">Mohamed Sayed<span>.</span></a>
+            <nav class="nav-links" aria-label="Navigation">
+                <a href="/#projects" data-i18n="nav_projects">Projets</a>
+                <a href="/#about" data-i18n="nav_about">À propos</a>
+                <a href="/#journey" data-i18n="nav_journey">Parcours</a>
+                <a href="/#contact" data-i18n="nav_contact">Contact</a>
+            </nav>
+            <div class="nav-ctl">
+                <div class="lang-switcher" role="group" aria-label="Langue / Language / اللغة">
+                    <button class="lang-btn active" type="button" data-lang="fr" aria-pressed="true" onclick="setLanguage('fr')">FR</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false" onclick="setLanguage('ar')" lang="ar">AR</button>
                 </div>
-                <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Basculer le thème">
-                    <i class="icon-sun"></i>
-                </button>
+                <button class="theme-btn" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Passer au thème sombre" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg></button>
             </div>
         </div>
-    </nav>
+    </header>
 
     <main id="top">
         <section class="legal-page">
             <div class="container-narrow">
-                <a href="index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> <span data-i18n="link_back">Accueil</span></a>
+                <a href="index.html#projects" class="back-link"><svg class="icon flip" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg> <span data-i18n="link_back">Accueil</span></a>
 
                 <h1 data-page-i18n="title">Suppression de compte — Zikr</h1>
                 <span class="last-updated" data-page-i18n="updated">Dernière mise à jour : 26 octobre 2026</span>
@@ -63,31 +83,35 @@
                 </div>
             </div>
         </section>
-
-        <!-- Contact -->
-        <section class="contact" id="contact">
-            <div class="container-narrow">
-                <h2 class="section-label" data-i18n="contact_title">Contact</h2>
-                <p class="contact-desc" data-i18n="contact_subtitle">Une idée de projet ? Écrivez-moi.</p>
-                <div class="social-row">
-                    <a href="tel:+33753418824" aria-label="Téléphone"><i class="fas fa-phone"></i></a>
-                    <a href="mailto:zikr@mohameds.net" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/mohamed-elhawawshi-6024a92a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://x.com/mosayedh8" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://www.instagram.com/mosayedh8" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@mosayedh8" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <footer>
-        <div class="container-narrow footer-inner">
-            <p>&copy; 2026 Mohamed Sayed</p>
+    <footer class="site-footer">
+        <div class="wrap foot">
+            <div>
+                <a class="brand" href="/">Mohamed Sayed<span>.</span></a>
+                <p class="foot-note" data-i18n="footer_note">Applications, plateformes et sites web conçus avec soin.</p>
+            </div>
+            <nav class="foot-apps" aria-label="Applications"><a href="/zikr.html">Zikr</a><a href="/kinto.html">Kinto</a><a href="/clipglot.html">Clipglot</a><a href="/yumii.html">Yumii</a><a href="/nilou.html">Nilou</a></nav>
+            <div class="socials">
+                    <a href="mailto:zikr@mohameds.net" aria-label="E-mail"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail"></use></svg></a>
+                    <a href="tel:+33753418824" aria-label="Téléphone"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#phone"></use></svg></a>
+                    <a href="https://www.linkedin.com/in/mohamed-elhawawshi-6024a92a5" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#linkedin"></use></svg></a>
+                    <a href="https://x.com/mosayedh8" target="_blank" rel="noopener" aria-label="X"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x"></use></svg></a>
+                    <a href="https://www.instagram.com/mosayedh8" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"></use></svg></a>
+                    <a href="https://www.tiktok.com/@mosayedh8" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tiktok"></use></svg></a>
+                </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 Mohamed Sayed</span>
+                <nav aria-label="Liens">
+                    <a href="mailto:zikr@mohameds.net" data-i18n="footer_contact">Me contacter</a>
+                    <a href="/404.html" data-i18n="footer_404">Page 404 : joue à Bug Runner</a>
+                    <a href="#top" data-i18n="footer_top">Retour en haut</a>
+                </nav>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js?v=7017"></script>
+    <script src="script.js?v=8000"></script>
     <script>
         window.pageTranslations = {
             "fr": {
