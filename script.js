@@ -759,6 +759,41 @@ function initRowPreview() {
     window.addEventListener('scroll', () => { if (current) { current = null; preview.classList.remove('is-on'); } }, { passive: true });
 }
 
+// --- Accueil : vitrine des apps, un iPhone par app avec ses vraies captures ---
+function renderShowcase() {
+    const stage = document.getElementById('apps-showcase');
+    if (!stage) return;
+    stage.innerHTML = Object.keys(appsData).map((id, index) => {
+        const app = appsData[id];
+        const shots = app.screenshots || [app.screenshot];
+        return `<a class="sc-card" href="${id}.html" tabindex="-1" data-reveal style="--c:${app.color};--reveal-delay:${index * 90}ms;--i:${index}">
+            <div class="mini-phone"><span class="phone-island"></span><div class="phone-screen">${shots.map((image, i) => `<img class="${i === 0 ? 'is-on' : ''}" src="${image}" alt="" width="390" height="848" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div></div>
+            <span class="sc-label"><img src="${app.icon}" alt="" width="28" height="28" loading="lazy">${app.name}</span>
+        </a>`;
+    }).join('');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = [...stage.querySelectorAll('.sc-card')];
+    let visible = false, tick = 0;
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(stage);
+    }
+    // Une app change d'écran à la fois, à tour de rôle : la vitrine bouge sans s'agiter.
+    window.setInterval(() => {
+        if (!visible || document.hidden) return;
+        const card = cards[tick % cards.length];
+        tick += 1;
+        if (card.matches(':hover')) return;
+        const slides = card.querySelectorAll('.phone-screen img');
+        if (slides.length < 2) return;
+        const current = [...slides].findIndex(img => img.classList.contains('is-on'));
+        const next = slides[(current + 1) % slides.length];
+        // On ne montre l'écran suivant que s'il est chargé, sinon le téléphone serait noir.
+        if (!next.complete || !next.naturalWidth) { next.loading = 'eager'; return; }
+        slides[current].classList.remove('is-on');
+        next.classList.add('is-on');
+    }, 1400);
+}
+
 // --- Accueil : liste des apps (façon sommaire) ---
 function renderAppCards() {
     const list = document.getElementById('apps-grid');
@@ -793,7 +828,7 @@ function renderAppDetail() {
     const shots = app.screenshots || [app.screenshot];
     const media = app.visualMode === 'cover'
         ? `<div class="app-cover"><img src="${app.screenshot}" alt="${name}"></div>`
-        : `<div class="app-stage" aria-hidden="true"><div class="phone"><span class="phone-island"></span><div class="phone-screen">${shots.map((image, i) => `<img class="${i === 0 ? 'is-on' : ''}" src="${image}" alt="" width="390" height="848" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div></div></div>`;
+        : `<div class="app-stage" aria-hidden="true">${shots.length > 2 ? `<div class="phone phone-side phone-l"><div class="phone-screen"><img class="is-on" src="${shots[1]}" alt="" width="390" height="848" decoding="async"></div></div><div class="phone phone-side phone-r"><div class="phone-screen"><img class="is-on" src="${shots[2]}" alt="" width="390" height="848" decoding="async"></div></div>` : ''}<div class="phone phone-main"><span class="phone-island"></span><div class="phone-screen">${shots.map((image, i) => `<img class="${i === 0 ? 'is-on' : ''}" src="${image}" alt="" width="390" height="848" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div></div></div>`;
 
     root.innerHTML = `
         <div class="app-hero">
@@ -825,7 +860,7 @@ function renderAppDetail() {
     document.body.classList.add('app-page');
     document.documentElement.style.setProperty('--app', app.color || '#0f6b4a');
 
-    const slides = root.querySelectorAll('.phone-screen img');
+    const slides = root.querySelectorAll('.phone-main .phone-screen img');
     if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let cur = 0, timer = 0;
         const play = () => { clearInterval(timer); timer = setInterval(() => { slides[cur].classList.remove('is-on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('is-on'); }, 3400); };
@@ -969,6 +1004,7 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (systemTheme.addListener) systemTheme.addListener(followSystem);
     }
 
+    renderShowcase();
     renderAppCards();
     renderAppDetail();
     initProjectLightbox();
